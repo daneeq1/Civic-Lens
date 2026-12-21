@@ -5,8 +5,7 @@ services:
     plan: free
     rootDir: civiclens-web
     buildCommand: npm ci && npm run build -w backend
-    preDeployCommand: npm run db:deploy -w backend
-    startCommand: npm run start -w backend
+    startCommand: npm run db:deploy -w backend && npm run start -w backend
     healthCheckPath: /api/v1/health/ready
     envVars:
       - key: NODE_ENV
