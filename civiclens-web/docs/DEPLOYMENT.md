@@ -5,6 +5,27 @@ For the person who runs the server. Describes one Linux server with nginx in fro
 The build, the start in production mode, the first administrator, sign-in over a proxy header, and backup and restore
 were rehearsed on macOS. The nginx and systemd files below are examples that were not run; test them before going live.
 
+## Railway
+
+The repository includes `railway.toml` for the backend. Create the service from `daneeq1/Civic-Lens`, set its root
+directory to `civiclens-web`, add a PostgreSQL service, and configure these variables:
+
+```ini
+NODE_ENV=production
+HOST=0.0.0.0
+DATABASE_URL=${{Postgres.DATABASE_URL}}
+APP_URL=https://<your-railway-domain>
+TRUST_PROXY=1
+COOKIE_SECURE=true
+ENCRYPTION_KEY=<64 hexadecimal characters>
+UPLOAD_DIR=/app/uploads
+EVIDENCE_DIR=/app/private-evidence
+```
+
+Railway supplies `PORT`. The deployment runs `npm run db:deploy -w backend` before every release and checks
+`/api/v1/health/ready`. Add a persistent Railway volume at `/app/uploads` and `/app/private-evidence` if uploaded files
+and private evidence must survive restarts. Do not expose `EVIDENCE_DIR` through `FRONTEND_DIR`.
+
 ## 1. Prepare
 
 - A domain with a certificate. The server refuses to start in production without `https://` in `APP_URL`.
