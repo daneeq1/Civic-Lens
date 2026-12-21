@@ -5,26 +5,15 @@ For the person who runs the server. Describes one Linux server with nginx in fro
 The build, the start in production mode, the first administrator, sign-in over a proxy header, and backup and restore
 were rehearsed on macOS. The nginx and systemd files below are examples that were not run; test them before going live.
 
-## Railway
+## Render
 
-The repository includes `railway.toml` for the backend. Create the service from `daneeq1/Civic-Lens`, set its root
-directory to `civiclens-web`, add a PostgreSQL service, and configure these variables:
+The repository includes `render.yaml` as a Blueprint for the backend and PostgreSQL. Deploy `daneeq1/Civic-Lens` from
+the Render dashboard and choose **Blueprint**. The Blueprint sets the `civiclens-web` root directory, builds the Node
+backend, applies Prisma migrations before deployment, and checks `/api/v1/health/ready`.
 
-```ini
-NODE_ENV=production
-HOST=0.0.0.0
-DATABASE_URL=${{Postgres.DATABASE_URL}}
-APP_URL=https://<your-railway-domain>
-TRUST_PROXY=1
-COOKIE_SECURE=true
-ENCRYPTION_KEY=<64 hexadecimal characters>
-UPLOAD_DIR=/app/uploads
-EVIDENCE_DIR=/app/private-evidence
-```
-
-Railway supplies `PORT`. The deployment runs `npm run db:deploy -w backend` before every release and checks
-`/api/v1/health/ready`. Add a persistent Railway volume at `/app/uploads` and `/app/private-evidence` if uploaded files
-and private evidence must survive restarts. Do not expose `EVIDENCE_DIR` through `FRONTEND_DIR`.
+Render supplies `PORT`, `DATABASE_URL`, and `RENDER_EXTERNAL_URL`. The backend uses `RENDER_EXTERNAL_URL` when
+`APP_URL` is not set. Free PostgreSQL and free web services do not provide durable uploaded-file storage. Add a paid
+Render persistent disk and mount it at `/var/data` before relying on uploads or private evidence in production.
 
 ## 1. Prepare
 

@@ -61,7 +61,10 @@ const schema = z
 export type Env = z.output<typeof schema>
 
 function load(): Env {
-  const result = schema.safeParse(process.env)
+  const result = schema.safeParse({
+    ...process.env,
+    APP_URL: process.env.APP_URL ?? process.env.RENDER_EXTERNAL_URL,
+  })
   if (result.success) return Object.freeze(result.data)
   // Names and reasons only: never print the values, which may be secrets.
   const problems = result.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`).join('\n')
