@@ -1,0 +1,259 @@
+// Runs the ORIGINAL Dart code and writes (1) reference data and (2) golden
+// results that the TypeScript port is tested against. Executed by run.sh in a
+// throw-away package that contains a copy of lib/; never part of the web app.
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:parity/config/constants/app_constants.dart';
+import 'package:parity/core/data/ghana_constituencies.dart';
+import 'package:parity/core/services/gamification_service.dart';
+import 'package:parity/core/services/ghana_card_service.dart';
+import 'package:parity/core/services/local_database_service.dart';
+import 'package:parity/core/services/localization_service.dart';
+import 'package:parity/core/services/open_data_service.dart';
+import 'package:parity/core/services/workflow_service.dart';
+import 'package:parity/models/comment_model.dart';
+import 'package:parity/models/issue_model.dart';
+import 'package:parity/models/user_model.dart';
+import 'package:parity/models/agency_progress_model.dart';
+
+final dataDir = Platform.environment['PARITY_DATA_DIR']!;
+final goldenFile = Platform.environment['PARITY_GOLDEN_FILE']!;
+
+void writeJson(String path, Object value) =>
+    File(path).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(value)}\n');
+
+IssueModel issue(String id, String category, String status, {int upvotes = 0}) {
+  final t = DateTime.utc(2026, 1, 1);
+  return IssueModel(
+      id: id, title: id, description: id, category: category, status: status,
+      latitude: 0, longitude: 0, reporterId: 'r', reporterName: 'R',
+      upvotes: upvotes, createdAt: t, updatedAt: t);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  SharedPreferences.setMockInitialValues({});
+
+  test('export', () async {
+    final golden = <String, Object>{};
+
+    // ---------- reference data ----------
+    writeJson('$dataDir/regions.json', [
+      for (final r in GhanaConstituencies.regions)
+        {
+          'name': r.name,
+          'latitude': r.coordinates?.latitude,
+          'longitude': r.coordinates?.longitude,
+          'zoom': r.coordinates?.zoom,
+          'constituencies': r.constituencies.map((c) => c.toMap()).toList(),
+        }
+    ]);
+    writeJson('$dataDir/regional-ministers.json', AppConstants.regionalMinisters);
+    writeJson('$dataDir/cabinet-ministers.json', AppConstants.cabinetMinisters);
+    writeJson('$dataDir/translations.json', {
+      for (final l in AppLanguage.values)
+        l.code: {
+          'name': l.name,
+          'nativeName': l.nativeName,
+          'strings': LocalizationService.exportTranslations()[l.code],
+        }
+    });
+
+    final game = GamificationService();
+    await game.initialize('u');
+    writeJson('$dataDir/education-modules.json', [
+      for (final m in game.educationModules)
+        {
+          'id': m.id, 'title': m.title, 'description': m.description,
+          'category': m.category, 'content': m.content, 'points': m.points,
+          'iconName': m.iconName,
+          'quiz': [
+            for (final q in m.quiz)
+              {
+                'id': q.id, 'question': q.question, 'options': q.options,
+                'correctIndex': q.correctIndex, 'explanation': q.explanation,
+                'category': q.category,
+              }
+          ],
+        }
+    ]);
+    writeJson('$dataDir/badges.json', [
+      for (final b in BadgeType.values)
+        {'name': b.name, 'description': b.description, 'code': b.code, 'points': b.points}
+    ]);
+
+    final open = OpenDataService();
+    await open.initialize();
+    writeJson('$dataDir/datasets.json', {
+      'categories': [for (final c in DataCategory.values) {'name': c.name, 'description': c.description}],
+      'datasets': [
+        for (final d in open.dataSets)
+          {
+            'id': d.id, 'title': d.title, 'description': d.description,
+            'category': d.category.name, 'source': d.source, 'sourceUrl': d.sourceUrl,
+            'format': d.format, 'tags': d.tags, 'region': d.region, 'license': d.license,
+          }
+      ],
+    });
+
+    // ---------- golden: constituency lookups ----------
+    golden['constituencies'] = {
+      'total': GhanaConstituencies.totalConstituencies,
+      'partySeatCounts': GhanaConstituencies.partySeatCounts,
+      'withMp': {
+        for (final c in GhanaConstituencies.allConstituencies)
+          c.name: GhanaConstituencies.getConstituencyWithMP(c.name)
+      },
+      'search': {
+        for (final q in ['acc', 'TEMA', 'kum', 'zzz', 'north'])
+          q: GhanaConstituencies.searchConstituencies(q).map((c) => c.name).toList()
+      },
+      'searchMPs': {
+        for (final q in ['mens', 'ABLA', 'zzz'])
+          q: GhanaConstituencies.searchMPs(q).map((c) => c.name).toList()
+      },
+    };
+
+    // ---------- golden: official routing ----------
+    golden['officials'] = {
+      'primaryMinister': {
+        for (final c in [...AppConstants.issueCategories, 'roads', 'Health', 'nope'])
+          c: AppConstants.getPrimaryCabinetMinisterForCategory(c)?['ministry']
+      },
+      'ministriesForCategory': {
+        for (final c in AppConstants.issueCategories)
+          c: AppConstants.getCabinetMinistersForCategory(c).map((m) => m['ministry']).toList()
+      },
+      'localOffice': [
+        for (final a in <List<String?>>[
+          ['Accra Metropolitan', 'Ablekuma', 'Greater Accra Region'],
+          [null, 'Yendi', 'Northern Region'], ['  ', ' Yendi ', null],
+          [null, null, 'Oti Region'], [null, '', ''], [null, null, null], [' Ho ', null, null],
+        ])
+          {
+            'district': a[0], 'constituency': a[1], 'region': a[2],
+            'result': AppConstants.getLocalGovernmentOffice(
+                district: a[0], constituency: a[1], region: a[2]),
+          }
+      ],
+    };
+
+    // ---------- golden: workflow routing ----------
+    final wf = WorkflowService();
+    await wf.initialize();
+    final cases = <List<String>>[
+      ['Roads', 'Pothole on Ring Road', 'Large pothole near the hospital'],
+      ['roads', 'Bridge collapse reported', 'The bridge is gone'],
+      ['Sanitation', 'Overflowing drain', 'Flooding in the market area'],
+      ['Utilities', 'Broken street light', 'Dark at night for weeks'],
+      ['Safety', 'Robbery hotspot', 'Residents feel unsafe at night'],
+      ['Safety', 'Serious crime', 'Happens every weekend'],
+      ['Other', 'School roof leaking', 'Classroom unusable in rain'],
+      ['Other', 'Noise at night', 'Loud music every evening'],
+      ['other', 'Urgent help with park', 'Trees fell over the path'],
+      ['Other', 'Clinic without staff', 'No nurse since January'],
+      ['Other', 'Firewood sellers', 'Blocking the pavement'],
+    ];
+    final routed = <Object>[];
+    for (final c in cases) {
+      final w = await wf.routeIssue(issueId: 'i', title: c[1], description: c[2], category: c[0]);
+      routed.add({
+        'category': c[0], 'title': c[1], 'description': c[2],
+        'department': w.department.displayName, 'departmentCode': w.department.code,
+        'priority': w.priority.name, 'hours': w.priority.responseTimeHours,
+      });
+    }
+    golden['routing'] = routed;
+
+    // ---------- golden: gamification ----------
+    final levels = <Object>[];
+    for (final p in [0, 1, 99, 100, 299, 300, 599, 600, 999, 1000, 1499, 1500, 2499, 2500, 3999, 4000, 5999, 6000, 8999, 9000, 20000]) {
+      SharedPreferences.setMockInitialValues({'user_points_u': p});
+      final g = GamificationService();
+      await g.initialize('u');
+      levels.add({'points': p, 'level': g.level, 'title': g.levelTitle, 'toNext': g.pointsToNextLevel});
+    }
+    golden['levels'] = levels;
+    final quiz = <Object>[];
+    for (final q in [[0, 1], [1, 1], [0, 2], [1, 2], [2, 2], [1, 3], [2, 3], [1, 4], [3, 4], [3, 8], [5, 7]]) {
+      SharedPreferences.setMockInitialValues({});
+      final g = GamificationService();
+      await g.initialize('u');
+      quiz.add({'correct': q[0], 'total': q[1],
+        'points': await g.completeQuiz(moduleId: 'm', correctAnswers: q[0], totalQuestions: q[1]),
+        'totalAfterFirstQuizBadge': g.points});
+    }
+    golden['quiz'] = quiz;
+    final badgeCases = <Object>[];
+    for (final b in [[0, 0, 0, 0], [1, 0, 0, 0], [9, 9, 0, 0], [10, 10, 1, 0], [50, 50, 3, 1], [100, 49, 0, 1]]) {
+      final g = GamificationService();
+      final won = await g.checkBadges(reportCount: b[0], voteCount: b[1], commentCount: b[2], isVerified: b[3] == 1);
+      badgeCases.add({'reportCount': b[0], 'voteCount': b[1], 'commentCount': b[2], 'isVerified': b[3] == 1,
+        'codes': won.map((x) => x.badge.code).toList(), 'points': g.points});
+    }
+    golden['badges'] = badgeCases;
+
+    // ---------- golden: statistics ----------
+    SharedPreferences.setMockInitialValues({});
+    final db = await LocalDatabaseService.getInstance();
+    final statCases = <Object>[];
+    for (final mix in <List<int>>[[0, 0, 0, 0], [1, 0, 0, 0], [2, 1, 1, 3], [1, 1, 0, 1], [5, 0, 2, 1], [3, 2, 1, 2], [13, 7, 5, 15]]) {
+      await db.clearAll();
+      final names = ['submitted', 'acknowledged', 'in_progress', 'resolved'];
+      final cats = ['roads', 'sanitation', 'utilities'];
+      final items = <Map<String, String>>[];
+      for (var s = 0; s < 4; s++) {
+        for (var n = 0; n < mix[s]; n++) {
+          final cat = cats[(s + n) % 3];
+          await db.saveIssue(issue('i_${s}_$n', cat, names[s]));
+          items.add({'status': names[s], 'category': cat});
+        }
+      }
+      statCases.add({'issues': items, 'stats': await db.getIssueStats()});
+    }
+    golden['stats'] = statCases;
+
+    // upvote toggles on and off
+    await db.clearAll();
+    await db.saveIssue(issue('v', 'roads', 'submitted', upvotes: 3));
+    final toggles = <int>[];
+    for (var i = 0; i < 3; i++) {
+      await db.upvoteIssue('v', 'me');
+      toggles.add((await db.getIssue('v'))!.upvotes);
+    }
+    golden['upvoteToggle'] = {'start': 3, 'after': toggles};
+
+    // ---------- golden: models ----------
+    golden['statusProgress'] = {
+      for (final s in ['submitted', 'acknowledged', 'in_progress', 'resolved', 'x'])
+        s: issue('i', 'roads', s).statusProgress
+    };
+    golden['initials'] = {
+      for (final n in ['Ama Boateng', 'kwame', 'Kofi Annan Mensah', ''])
+        n: CommentModel(id: '', issueId: '', userId: '', userName: n, content: '', createdAt: DateTime(2026)).initials
+    };
+    golden['isOfficial'] = {
+      for (final r in ['citizen', 'official', 'admin', 'ngo', 'mp', 'regional_minister', 'cabinet_minister', 'local_assembly'])
+        r: UserModel(id: '', email: '', displayName: '', role: r, createdAt: DateTime(2026)).isOfficial
+    };
+    golden['agencyStatus'] = {
+      for (final s in ['received', 'reviewing', 'in_progress', 'completed', 'on_hold', 'x'])
+        s: () {
+          final a = AgencyProgressUpdate(agencyId: '', agencyName: '', status: s, message: '', timestamp: DateTime(2026));
+          return {'label': a.statusLabel, 'color': a.statusColor};
+        }()
+    };
+    final card = GhanaCardService();
+    await card.initialize();
+    final formats = <String, bool>{};
+    for (final n in ['GHA-123456789-0', 'gha-123456789-0', 'GHA-12345678-0', 'GHA-ABCDEFGHI-Z', 'GHA123456789-0', '', 'XGHA-123456789-0']) {
+      final r = await card.verifyGhanaCard(cardNumber: n.toUpperCase());
+      formats[n] = r.errorMessage != 'Invalid Ghana Card number format';
+    }
+    golden['ghanaCardFormat'] = formats;
+
+    writeJson(goldenFile, golden);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+}

@@ -3,17 +3,13 @@ import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../models/issue_model.dart';
 import '../../models/comment_model.dart';
-import '../services/issue_service.dart';
 import '../services/location_service.dart';
-import '../services/image_service.dart';
 import '../services/local_database_service.dart';
 import '../utils/logger.dart';
 
 /// Provider for issue state management
 class IssueProvider with ChangeNotifier {
-  final IssueService _issueService = IssueService();
   final LocationService _locationService = LocationService();
-  final ImageService _imageService = ImageService();
   LocalDatabaseService? _localDb;
 
   List<IssueModel> _issues = [];
@@ -168,11 +164,21 @@ class IssueProvider with ChangeNotifier {
     String? region,
     String? constituency,
     String? mp,
+    String? localGovernmentOffice,
     List<File> images = const [],
     bool isAnonymous = false,
   }) async {
     _setSubmitting(true);
     _clearError();
+
+    if (images.isNotEmpty) {
+      // Refuse rather than save the report and silently lose its photos.
+      _setError(
+        'Photos cannot be uploaded until the new CivicLens backend is connected.',
+      );
+      _setSubmitting(false);
+      return null;
+    }
 
     try {
       // Create issue first to get ID
@@ -190,6 +196,7 @@ class IssueProvider with ChangeNotifier {
         region: region,
         constituency: constituency,
         mp: mp,
+        localGovernmentOffice: localGovernmentOffice,
         reporterId: reporterId,
         reporterName: reporterName,
         isAnonymous: isAnonymous,
@@ -200,18 +207,6 @@ class IssueProvider with ChangeNotifier {
       // Save to local database
       await _initDb();
       final issueId = await _localDb!.saveIssue(issue);
-
-      // Upload images if any
-      if (images.isNotEmpty) {
-        final imageUrls = await _imageService.uploadIssueImages(
-          images,
-          issueId: issueId,
-        );
-
-        if (imageUrls.isNotEmpty) {
-          await _localDb!.updateIssue(issueId, {'imageUrls': imageUrls});
-        }
-      }
 
       // Refresh the issues list
       await loadIssues();
@@ -343,7 +338,8 @@ class IssueProvider with ChangeNotifier {
       await _initDb();
       return await _localDb!.getIssueStats();
     } catch (e) {
-      return _issueService.getIssueStats();
+      AppLogger.error('Failed to load statistics: $e', error: e);
+      rethrow;
     }
   }
 

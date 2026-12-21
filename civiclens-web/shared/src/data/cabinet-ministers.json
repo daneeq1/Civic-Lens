@@ -1,0 +1,200 @@
+{
+  "Ministry of Roads and Highways": {
+    "name": "Hon. Kwame Governs Agbodza (MP)",
+    "title": "Minister for Roads and Highways",
+    "categories": [
+      "Roads"
+    ],
+    "description": "Responsible for road infrastructure and maintenance"
+  },
+  "Ministry of Works, Housing and Water Resources": {
+    "name": "Hon. Kenneth Gilbert Adjei",
+    "title": "Minister for Works, Housing and Water Resources",
+    "categories": [
+      "Sanitation",
+      "Utilities",
+      "Roads"
+    ],
+    "description": "Responsible for public works, housing and water resources"
+  },
+  "Ministry of Health": {
+    "name": "Hon. Kwabena Mintah Akandoh (MP)",
+    "party": "NDC",
+    "title": "Minister for Health",
+    "categories": [
+      "Health",
+      "Other"
+    ],
+    "description": "Responsible for healthcare and hospitals"
+  },
+  "Ministry of Education": {
+    "name": "Hon. Haruna Iddrisu (MP)",
+    "title": "Minister for Education",
+    "categories": [
+      "Education",
+      "Other"
+    ],
+    "description": "Responsible for education and schools"
+  },
+  "Ministry of Energy": {
+    "name": "Hon. John Abdulai Jinapor (MP)",
+    "title": "Minister for Energy",
+    "categories": [
+      "Utilities"
+    ],
+    "description": "Responsible for electricity and energy"
+  },
+  "Ministry of the Interior": {
+    "name": "Hon. Mohammed Mubarak Muntaka (MP)",
+    "title": "Minister for the Interior",
+    "categories": [
+      "Safety"
+    ],
+    "description": "Responsible for internal security and safety"
+  },
+  "Ministry of Local Government, Chieftaincy and Religious Affairs": {
+    "name": "Hon. Ahmed Ibrahim (MP)",
+    "title": "Minister for Local Government, Chieftaincy and Religious Affairs",
+    "categories": [
+      "Roads",
+      "Sanitation",
+      "Utilities",
+      "Safety",
+      "Other"
+    ],
+    "description": "Responsible for local governance and development"
+  },
+  "Ministry of Transport": {
+    "name": "Hon. Joseph Bukari Nikpe (MP)",
+    "title": "Minister for Transport",
+    "categories": [
+      "Roads",
+      "Safety"
+    ],
+    "description": "Responsible for transportation infrastructure"
+  },
+  "Ministry of Environment, Science and Technology": {
+    "name": "Hon. Ibrahim Murtala Muhammed (MP)",
+    "title": "Minister for Environment, Science and Technology",
+    "categories": [
+      "Sanitation",
+      "Other"
+    ],
+    "description": "Responsible for environmental protection"
+  },
+  "Ministry of Communications, Digitalisation and Innovations": {
+    "name": "Hon. Samuel Nartey George (MP)",
+    "title": "Minister for Communications, Digitalisation and Innovations",
+    "categories": [
+      "Utilities",
+      "Other"
+    ],
+    "description": "Responsible for communications and digital services"
+  },
+  "Ministry of Gender, Children and Social Protection": {
+    "name": "Hon. Agnes Naa Momo Lartey (MP)",
+    "title": "Minister for Gender, Children and Social Protection",
+    "categories": [
+      "Safety",
+      "Other"
+    ],
+    "description": "Responsible for social welfare and protection"
+  },
+  "Ministry of Sports and Recreation": {
+    "name": "Hon. Kofi Iddie Adams (MP)",
+    "title": "Minister for Sports and Recreation",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for sports and recreation"
+  },
+  "Ministry of Youth Development and Empowerment": {
+    "name": "Hon. George Opare Addo",
+    "title": "Minister for Youth Development and Empowerment",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for youth development and empowerment"
+  },
+  "Ministry of Food and Agriculture": {
+    "name": "Hon. Eric Opoku (MP)",
+    "title": "Minister for Food and Agriculture",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for agriculture and food security"
+  },
+  "Ministry of Fisheries and Aquaculture": {
+    "name": "Hon. Emelia Arthur (MP)",
+    "title": "Minister for Fisheries and Aquaculture",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for fisheries and aquaculture"
+  },
+  "Ministry of Lands and Natural Resources": {
+    "name": "Hon. Emmanuel Armah Kofi Buah (MP)",
+    "title": "Minister for Lands and Natural Resources",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for land and natural resources"
+  },
+  "Ministry of Trade and Industry": {
+    "name": "Hon. Elizabeth Ofosu-Adjare (MP)",
+    "title": "Minister for Trade and Industry",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for trade and industrial development"
+  },
+  "Ministry of Labour, Jobs and Employment": {
+    "name": "Hon. Abdul-Rashid Pelpuo (MP)",
+    "title": "Minister for Labour, Jobs and Employment",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for employment and labour"
+  },
+  "Ministry of Tourism, Culture and Creative Arts": {
+    "name": "Hon. Dzifa Gomashie (MP)",
+    "title": "Minister for Tourism, Culture and Creative Arts",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for tourism and cultural affairs"
+  },
+  "Ministry of Finance and Economic Planning": {
+    "name": "Hon. Cassiel Ato Forson (MP)",
+    "title": "Minister for Finance and Economic Planning",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for national finances and economic planning"
+  },
+  "Ministry of Foreign Affairs": {
+    "name": "Hon. Samuel Okudzeto Ablakwa (MP)",
+    "title": "Minister for Foreign Affairs",
+    "categories": [
+      "Other"
+    ],
+    "description": "Responsible for foreign relations"
+  },
+  "Ministry of Defence": {
+    "name": "Hon. Edward Omane Boamah",
+    "title": "Minister for Defence",
+    "categories": [
+      "Safety"
+    ],
+    "description": "Responsible for national defence"
+  },
+  "Attorney General and Ministry of Justice": {
+    "name": "Hon. Dominic Akuritinga Ayine (MP)",
+    "title": "Attorney General and Minister for Justice",
+    "categories": [
+      "Safety",
+      "Other"
+    ],
+    "description": "Responsible for legal affairs and justice"
+  }
+}

@@ -1,0 +1,620 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  citizen
+  official
+  admin
+  ngo
+  mp
+  regional_minister
+  cabinet_minister
+  local_assembly
+  police_officer
+  immigration_officer
+}
+
+enum UserStatus {
+  active
+  suspended
+}
+
+enum IssueCategory {
+  roads
+  sanitation
+  utilities
+  safety
+  other
+}
+
+enum IssueStatus {
+  submitted
+  acknowledged
+  in_progress
+  resolved
+}
+
+enum AgencyStatus {
+  received
+  reviewing
+  in_progress
+  completed
+  on_hold
+}
+
+enum Priority {
+  low
+  medium
+  high
+  critical
+}
+
+enum ServiceStatus {
+  submitted
+  processing
+  under_review
+  completed
+}
+
+enum ServiceEventKind {
+  status
+  message
+}
+
+enum VerificationStatus {
+  pending
+  verified
+  failed
+}
+
+enum AuditSeverity {
+  info
+  warning
+  critical
+}
+
+model User {
+  id               String     @id @default(uuid()) @db.Uuid
+  email            String     @unique
+  passwordHash     String
+  displayName      String
+  phoneNumber      String?
+  photoFile        String?
+  role             UserRole   @default(citizen)
+  status           UserStatus @default(active)
+  officialApproved Boolean    @default(false)
+  isVerified       Boolean    @default(false)
+  region           String?
+  district         String?
+  /// Normalised form of `district`, so "Accra Metro" matches "Accra Metropolitan".
+  districtKey      String?
+  constituency     String?
+  party            String?
+  ministry         String?
+  assemblyRole     String?
+  /// Police and immigration officers: checked by an administrator before approval.
+  serviceNumber    String?
+  rank             String?
+  issueCategories  String[]
+  preferences      Json       @default("{}")
+  points           Int        @default(0)
+  streak           Int        @default(0)
+  lastActivityAt   DateTime?  @db.Timestamptz(3)
+  failedLogins     Int        @default(0)
+  lockedUntil      DateTime?  @db.Timestamptz(3)
+  lastLoginAt      DateTime?  @db.Timestamptz(3)
+  createdAt        DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime   @updatedAt @db.Timestamptz(3)
+
+  sessions        Session[]
+  resetTokens     PasswordResetToken[]
+  issues          Issue[]
+  votes           Vote[]
+  comments        Comment[]
+  issueActions    IssueAction[]
+  agencyUpdates   AgencyUpdate[]
+  notifications   Notification[]
+  topics          Topic[]
+  topicLikes      TopicLike[]
+  topicFollows    TopicFollow[]
+  replies         Reply[]
+  replyLikes      ReplyLike[]
+  serviceRequests ServiceRequest[]
+  serviceEvents   ServiceEvent[]
+  pointEntries    PointEntry[]
+  badges          UserBadge[]
+  quizAttempts    QuizAttempt[]
+  verifications   Verification[]      @relation("subject")
+  reviews         Verification[]      @relation("reviewer")
+  auditLogs       AuditLog[]
+  agencyReports   AgencyReport[]        @relation("agencyReporter")
+  agencyMessages  AgencyReportMessage[]
+  agencyEvents    AgencyReportEvent[]
+
+  @@index([role, officialApproved])
+  @@index([points(sort: Desc)])
+  @@index([createdAt])
+}
+
+model Session {
+  id         String   @id @default(uuid()) @db.Uuid
+  /// SHA-256 of the cookie value; the value itself is never stored.
+  tokenHash  String   @unique
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now()) @db.Timestamptz(3)
+  lastSeenAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt  DateTime @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  tokenHash String    @unique
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt DateTime  @db.Timestamptz(3)
+  usedAt    DateTime? @db.Timestamptz(3)
+
+  @@index([userId])
+}
+
+/// Per-year counters behind tracking codes such as ISS-2026-000001.
+model Counter {
+  key   String @id
+  value Int
+}
+
+model Issue {
+  id              String        @id @default(uuid()) @db.Uuid
+  trackingCode    String        @unique
+  title           String        @db.VarChar(100)
+  description     String
+  category        IssueCategory
+  status          IssueStatus   @default(submitted)
+  latitude        Float
+  longitude       Float
+  address         String?
+  region          String
+  constituency    String
+  constituencyKey String?
+  district        String?
+  districtKey     String?
+  /// Null once the reporter has deleted their account; the report stays public.
+  reporterId      String?       @db.Uuid
+  reporter        User?         @relation(fields: [reporterId], references: [id], onDelete: SetNull)
+  isAnonymous     Boolean       @default(false)
+  assignedTo      String?
+  department      String
+  priority        Priority
+  dueAt           DateTime      @db.Timestamptz(3)
+  acknowledgedAt  DateTime?     @db.Timestamptz(3)
+  resolvedAt      DateTime?     @db.Timestamptz(3)
+  resolutionNotes String?
+  createdAt       DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime      @updatedAt @db.Timestamptz(3)
+
+  images        IssueImage[]
+  votes         Vote[]
+  comments      Comment[]
+  actions       IssueAction[]
+  agencyUpdates AgencyUpdate[]
+
+  @@index([createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+  @@index([category, createdAt(sort: Desc)])
+  @@index([region, status])
+  @@index([constituency])
+  @@index([districtKey])
+  @@index([constituencyKey])
+  @@index([reporterId])
+  @@index([resolvedAt])
+}
+
+model IssueImage {
+  id       String @id @default(uuid()) @db.Uuid
+  issueId  String @db.Uuid
+  issue    Issue  @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  file     String @unique
+  position Int
+
+  @@index([issueId])
+}
+
+model Vote {
+  issueId   String   @db.Uuid
+  issue     Issue    @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([issueId, userId])
+  @@index([userId, createdAt])
+}
+
+model Comment {
+  id         String    @id @default(uuid()) @db.Uuid
+  issueId    String    @db.Uuid
+  issue      Issue     @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  userId     String?   @db.Uuid
+  user       User?     @relation(fields: [userId], references: [id], onDelete: SetNull)
+  content    String
+  isOfficial Boolean   @default(false)
+  editedAt   DateTime? @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([issueId, createdAt])
+  @@index([userId])
+}
+
+model IssueAction {
+  id        String   @id @default(uuid()) @db.Uuid
+  issueId   String   @db.Uuid
+  issue     Issue    @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  userId    String?  @db.Uuid
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  note      String?
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([issueId, createdAt])
+  @@index([userId])
+}
+
+model AgencyUpdate {
+  id                      String       @id @default(uuid()) @db.Uuid
+  issueId                 String       @db.Uuid
+  issue                   Issue        @relation(fields: [issueId], references: [id], onDelete: Cascade)
+  authorId                String?      @db.Uuid
+  author                  User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  agencyName              String
+  status                  AgencyStatus
+  message                 String
+  contactPerson           String?
+  contactPhone            String?
+  contactEmail            String?
+  completion              Float?
+  estimatedCompletionDate DateTime?    @db.Date
+  createdAt               DateTime     @default(now()) @db.Timestamptz(3)
+  updatedAt               DateTime     @updatedAt @db.Timestamptz(3)
+
+  @@index([issueId, createdAt])
+  @@index([authorId])
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model Topic {
+  id        String   @id @default(uuid()) @db.Uuid
+  title     String
+  body      String
+  category  String
+  tags      String[]
+  authorId  String?  @db.Uuid
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  district  String?
+  region    String?
+  views     Int      @default(0)
+  isPinned  Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  likes   TopicLike[]
+  follows TopicFollow[]
+  replies Reply[]
+
+  @@index([isPinned(sort: Desc), createdAt(sort: Desc)])
+  @@index([authorId])
+}
+
+model TopicLike {
+  topicId String @db.Uuid
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  userId  String @db.Uuid
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, userId])
+  @@index([userId])
+}
+
+model TopicFollow {
+  topicId String @db.Uuid
+  topic   Topic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  userId  String @db.Uuid
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([topicId, userId])
+  @@index([userId])
+}
+
+model Reply {
+  id        String   @id @default(uuid()) @db.Uuid
+  topicId   String   @db.Uuid
+  topic     Topic    @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  parentId  String?  @db.Uuid
+  parent    Reply?   @relation("thread", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Reply[]  @relation("thread")
+  authorId  String?  @db.Uuid
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  content   String
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  likes ReplyLike[]
+
+  @@index([topicId, createdAt])
+  @@index([parentId])
+  @@index([authorId])
+}
+
+model ReplyLike {
+  replyId String @db.Uuid
+  reply   Reply  @relation(fields: [replyId], references: [id], onDelete: Cascade)
+  userId  String @db.Uuid
+  user    User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([replyId, userId])
+  @@index([userId])
+}
+
+model ServiceRequest {
+  id                  String        @id @default(uuid()) @db.Uuid
+  trackingCode        String        @unique
+  serviceCode         String
+  description         String
+  status              ServiceStatus @default(submitted)
+  assignedTo          String?
+  estimatedCompletion DateTime?     @db.Date
+  requesterId         String        @db.Uuid
+  requester           User          @relation(fields: [requesterId], references: [id], onDelete: Cascade)
+  createdAt           DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt           DateTime      @updatedAt @db.Timestamptz(3)
+
+  events ServiceEvent[]
+
+  @@index([requesterId, createdAt(sort: Desc)])
+  @@index([status, createdAt(sort: Desc)])
+}
+
+model ServiceEvent {
+  id        String           @id @default(uuid()) @db.Uuid
+  requestId String           @db.Uuid
+  request   ServiceRequest   @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  userId    String?          @db.Uuid
+  user      User?            @relation(fields: [userId], references: [id], onDelete: SetNull)
+  kind      ServiceEventKind
+  status    ServiceStatus?
+  message   String?
+  createdAt DateTime         @default(now()) @db.Timestamptz(3)
+
+  @@index([requestId, createdAt])
+  @@index([userId])
+}
+
+/// Ledger behind User.points. The unique key makes every award happen once.
+model PointEntry {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reason    String
+  refId     String
+  detail    String?
+  points    Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@unique([userId, reason, refId])
+  @@index([userId, createdAt(sort: Desc)])
+}
+
+model UserBadge {
+  userId   String   @db.Uuid
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  code     String
+  earnedAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@id([userId, code])
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  moduleId  String
+  correct   Int
+  total     Int
+  points    Int
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  @@index([userId, moduleId])
+}
+
+model Verification {
+  id            String             @id @default(uuid()) @db.Uuid
+  userId        String             @db.Uuid
+  user          User               @relation("subject", fields: [userId], references: [id], onDelete: Cascade)
+  status        VerificationStatus @default(pending)
+  /// AES-256-GCM; erased as soon as the request is reviewed.
+  cardEncrypted String?
+  /// Keyed hash, kept so that one card cannot verify two accounts.
+  cardHash      String
+  cardHint      String
+  dateOfBirth   DateTime?          @db.Date
+  phoneNumber   String?
+  reason        String?
+  reviewerId    String?            @db.Uuid
+  reviewer      User?              @relation("reviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  submittedAt   DateTime           @default(now()) @db.Timestamptz(3)
+  reviewedAt    DateTime?          @db.Timestamptz(3)
+
+  @@index([userId, submittedAt(sort: Desc)])
+  @@index([status, submittedAt])
+  @@index([cardHash])
+  @@index([reviewerId])
+}
+
+model DatasetDownload {
+  datasetId String @id
+  count     Int    @default(0)
+}
+
+model AuditLog {
+  id          String        @id @default(uuid()) @db.Uuid
+  event       String
+  severity    AuditSeverity @default(info)
+  userId      String?       @db.Uuid
+  user        User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
+  description String
+  ipAddress   String?
+  userAgent   String?
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+
+  @@index([createdAt(sort: Desc)])
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([event, createdAt(sort: Desc)])
+}
+
+// ── Confidential reports to the Ghana Police Service and Ghana Immigration Service ──
+// None of these rows appear in public lists, the map, open data, analytics or search.
+
+enum Agency {
+  police
+  immigration
+}
+
+enum AgencyPlaceKind {
+  police_station
+  immigration_office
+  border_checkpoint
+}
+
+enum AgencyReportStatus {
+  submitted
+  under_review
+  investigating
+  resolved
+  closed
+}
+
+enum EvidenceKind {
+  photo
+  video
+  document
+}
+
+enum AgencyEventKind {
+  submitted
+  status_changed
+  escalated
+  place_assigned
+}
+
+/// Stations, offices and checkpoints, kept by administrators.
+model AgencyPlace {
+  id        String          @id @default(uuid()) @db.Uuid
+  agency    Agency
+  kind      AgencyPlaceKind
+  name      String
+  region    String
+  address   String?
+  active    Boolean         @default(true)
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime        @updatedAt @db.Timestamptz(3)
+
+  reports AgencyReport[]
+
+  @@unique([agency, kind, name, region])
+  @@index([agency, active, region])
+}
+
+model AgencyReport {
+  id           String             @id @default(uuid()) @db.Uuid
+  /// POL-2026-000001 or GIS-2026-000001.
+  trackingCode String             @unique
+  agency       Agency
+  category     String
+  description  String
+  incidentAt   DateTime           @db.Timestamptz(3)
+  latitude     Float?
+  longitude    Float?
+  address      String?
+  region       String?
+  placeId      String?            @db.Uuid
+  place        AgencyPlace?       @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  /// Null once the reporter has deleted their account. Officers never see who it is on anonymous reports.
+  reporterId   String?            @db.Uuid
+  reporter     User?              @relation("agencyReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  isAnonymous  Boolean            @default(true)
+  status       AgencyReportStatus @default(submitted)
+  escalatedAt  DateTime?          @db.Timestamptz(3)
+  createdAt    DateTime           @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime           @updatedAt @db.Timestamptz(3)
+
+  evidence AgencyEvidence[]
+  messages AgencyReportMessage[]
+  events   AgencyReportEvent[]
+
+  @@index([agency, status, createdAt(sort: Desc)])
+  @@index([agency, escalatedAt])
+  @@index([reporterId, createdAt(sort: Desc)])
+}
+
+/// Files live in the private evidence folder, never under /uploads.
+model AgencyEvidence {
+  id        String       @id @default(uuid()) @db.Uuid
+  reportId  String       @db.Uuid
+  report    AgencyReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  kind      EvidenceKind
+  mimeType  String
+  size      Int
+  file      String       @unique
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([reportId])
+}
+
+model AgencyReportMessage {
+  id           String       @id @default(uuid()) @db.Uuid
+  reportId     String       @db.Uuid
+  report       AgencyReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  authorId     String?      @db.Uuid
+  author       User?        @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  fromReporter Boolean
+  body         String
+  createdAt    DateTime     @default(now()) @db.Timestamptz(3)
+
+  @@index([reportId, createdAt])
+}
+
+model AgencyReportEvent {
+  id        String              @id @default(uuid()) @db.Uuid
+  reportId  String              @db.Uuid
+  report    AgencyReport        @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  kind      AgencyEventKind
+  status    AgencyReportStatus?
+  note      String?
+  actorId   String?             @db.Uuid
+  actor     User?               @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  createdAt DateTime            @default(now()) @db.Timestamptz(3)
+
+  @@index([reportId, createdAt])
+}

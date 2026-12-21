@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './base.css';
+@import './utilities.css';
+@import './motion.css';
+@import './splash.css';
+@import './print.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));

@@ -1,0 +1,1704 @@
+{
+  "constituencies": {
+    "total": 276,
+    "partySeatCounts": {
+      "NDC": 185,
+      "NPP": 87,
+      "IND": 4
+    },
+    "withMp": {
+      "Asunafo North": null,
+      "Asunafo South": null,
+      "Asutifi North": {
+        "constituency": "Asutifi North",
+        "mp": "Addo, Ebenezer Kwaku",
+        "party": "NDC"
+      },
+      "Asutifi South": null,
+      "Tano North": {
+        "constituency": "Tano North",
+        "mp": "Boako, Gideon  Ph.D, Ch.FE",
+        "party": "NPP"
+      },
+      "Tano South": {
+        "constituency": "Tano South",
+        "mp": "Asiedu, Charles",
+        "party": "NDC"
+      },
+      "Adansi-Akrofuom": null,
+      "Adansi-Asokwa": null,
+      "Afigya Kwabre North": {
+        "constituency": "Afigya Kwabre North",
+        "mp": "Adomako-Mensah, Collins",
+        "party": "NPP"
+      },
+      "Afigya Kwabre South": {
+        "constituency": "Afigya Kwabre South",
+        "mp": "Appianimaa Salam, Damata Ama",
+        "party": "NPP"
+      },
+      "Afigya Sekyere East": null,
+      "Ahafo Ano North": {
+        "constituency": "Ahafo Ano North",
+        "mp": "Agyemang-Prempeh, Eric Nana",
+        "party": "NPP"
+      },
+      "Ahafo Ano South East": null,
+      "Ahafo Ano South West": null,
+      "Asante-Akim Central": {
+        "constituency": "Asante-Akim Central",
+        "mp": "Anyimadu-Antwi, Kwame",
+        "party": "NPP"
+      },
+      "Asante-Akim North": null,
+      "Asante-Akim South": {
+        "constituency": "Asante-Akim South",
+        "mp": "Asante-Boateng, Kwaku",
+        "party": "NPP"
+      },
+      "Asawase": null,
+      "Asokwa": {
+        "constituency": "Asokwa",
+        "mp": "Appiagyei, Patricia",
+        "party": "NPP"
+      },
+      "Atwima-Kwanwoma": {
+        "constituency": "Atwima-Kwanwoma",
+        "mp": "Amankwa-Manu, Kofi",
+        "party": "NPP"
+      },
+      "Atwima-Mponua": null,
+      "Atwima-Nwabiagya North": null,
+      "Atwima-Nwabiagya South": null,
+      "Bantama": {
+        "constituency": "Bantama",
+        "mp": "Asenso-Boakye, Francis",
+        "party": "NPP"
+      },
+      "Bekwai": null,
+      "Bosome-Freho": {
+        "constituency": "Bosome-Freho",
+        "mp": "Asafo-Adjei Ayeh, Nana",
+        "party": "NPP"
+      },
+      "Bosomtwe": {
+        "constituency": "Bosomtwe",
+        "mp": "Adutwum, Osei Yaw",
+        "party": "NPP"
+      },
+      "Effiduase-Asokore": {
+        "constituency": "Effiduase-Asokore",
+        "mp": "Afriye, Nana Ayew",
+        "party": "NPP"
+      },
+      "Ejisu": null,
+      "Ejura-Sekyedumase": null,
+      "Fomena (Adansi North)": null,
+      "Juaben": {
+        "constituency": "Juaben",
+        "mp": "Berepong Owusu-Akyaw, Francis Kwabena",
+        "party": "NPP"
+      },
+      "Kumawu": {
+        "constituency": "Kumawu",
+        "mp": "Anim, Ernest Yaw",
+        "party": "NPP"
+      },
+      "Kwabre East": null,
+      "Kwadaso": null,
+      "Mampong": {
+        "constituency": "Mampong",
+        "mp": "Ampratwum-Sarpong, Kwaku",
+        "party": "NPP"
+      },
+      "Manhyia North": null,
+      "Manhyia South": {
+        "constituency": "Manhyia South",
+        "mp": "Baffour Awuah, Nana Agyei",
+        "party": "NPP"
+      },
+      "Manso Edubia": null,
+      "Manso Nkwanta": null,
+      "New Edubease": null,
+      "Nhyiaeso": {
+        "constituency": "Nhyiaeso",
+        "mp": "Amoah, Stephen",
+        "party": "NPP"
+      },
+      "Nsuta-Kwamang-Beposo": null,
+      "Obuasi East": {
+        "constituency": "Obuasi East",
+        "mp": "Boakye-Yiadom, Patrick",
+        "party": "NPP"
+      },
+      "Obuasi West": null,
+      "Odotobri": null,
+      "Offinso North": {
+        "constituency": "Offinso North",
+        "mp": "Asamoah, Fred Kyei",
+        "party": "NPP"
+      },
+      "Offinso South": {
+        "constituency": "Offinso South",
+        "mp": "Asare Bediako, Vincent",
+        "party": "NPP"
+      },
+      "Oforikrom": {
+        "constituency": "Oforikrom",
+        "mp": "Aidoo, Michael Kwasi",
+        "party": "NPP"
+      },
+      "Old Tafo": {
+        "constituency": "Old Tafo",
+        "mp": "Assafuah, Ekow Vincent",
+        "party": "NPP"
+      },
+      "Sekyere Afram Plains": null,
+      "Suame": null,
+      "Subin": null,
+      "Banda Ahenkro": {
+        "constituency": "Banda Ahenkro",
+        "mp": "Ahmed, Ibrahim",
+        "party": "NDC"
+      },
+      "Berekum East": {
+        "constituency": "Berekum East",
+        "mp": "Ampaabeng Kyeremeh, Simon",
+        "party": "NDC"
+      },
+      "Berekum West": null,
+      "Dormaa Central": {
+        "constituency": "Dormaa Central",
+        "mp": "Adu Jack, John Kwame",
+        "party": "NDC"
+      },
+      "Dormaa East": {
+        "constituency": "Dormaa East",
+        "mp": "Amma, Owusuah Rachel",
+        "party": "NDC"
+      },
+      "Dormaa West": {
+        "constituency": "Dormaa West",
+        "mp": "Asamoah, Vincent Oppong",
+        "party": "NDC"
+      },
+      "Jaman North": {
+        "constituency": "Jaman North",
+        "mp": "Ahenkwah, Yaw Frederick",
+        "party": "NDC"
+      },
+      "Jaman South": null,
+      "Sunyani East": null,
+      "Sunyani West": {
+        "constituency": "Sunyani West",
+        "mp": "Amankwah, Millicent Yeboah",
+        "party": "NDC"
+      },
+      "Tain": {
+        "constituency": "Tain",
+        "mp": "Adama, Sulemana",
+        "party": "NDC"
+      },
+      "Wenchi": null,
+      "Atebubu-Amantin": null,
+      "Kintampo North": null,
+      "Kintampo South": {
+        "constituency": "Kintampo South",
+        "mp": "Adjei, Felicia",
+        "party": "NDC"
+      },
+      "Nkoranza North": null,
+      "Nkoranza South": {
+        "constituency": "Nkoranza South",
+        "mp": "Agyekum, Kwadwo Emmanuel",
+        "party": "NDC"
+      },
+      "Pru East": {
+        "constituency": "Pru East",
+        "mp": "Boam, Emmanuel Kwaku",
+        "party": "NDC"
+      },
+      "Pru West": null,
+      "Sene East": null,
+      "Sene West": {
+        "constituency": "Sene West",
+        "mp": "Ampofo, Twumasi Kwame",
+        "party": "NDC"
+      },
+      "Techiman North": null,
+      "Techiman South": {
+        "constituency": "Techiman South",
+        "mp": "Adjei-Mensah, Korsah Martin",
+        "party": "NPP"
+      },
+      "Abura-Asebu-Kwamankese": null,
+      "Agona East": null,
+      "Agona West": null,
+      "Ajumako-Enyan-Essiam": null,
+      "Asikuma-Odoben-Brakwa": {
+        "constituency": "Asikuma-Odoben-Brakwa",
+        "mp": "Alhassan, Kobina Ghansah",
+        "party": "NDC"
+      },
+      "Assin Central": null,
+      "Assin North": null,
+      "Assin South": null,
+      "Awutu-Senya East": null,
+      "Awutu-Senya West": null,
+      "Cape Coast North": null,
+      "Cape Coast South": null,
+      "Effutu": {
+        "constituency": "Effutu",
+        "mp": "Afenyo-Markin, Alexander",
+        "party": "NPP"
+      },
+      "Ekumfi": null,
+      "Gomoa Central": null,
+      "Gomoa East": null,
+      "Gomoa West": null,
+      "Hemang Lower Denkyira": {
+        "constituency": "Hemang Lower Denkyira",
+        "mp": "Agyinsam, Lawrence",
+        "party": "NPP"
+      },
+      "Komenda-Edina-Eguafo-Abirem": null,
+      "Mfantseman": {
+        "constituency": "Mfantseman",
+        "mp": "Arhin, Ebenezer Prince",
+        "party": "NDC"
+      },
+      "Twifo-Atii Morkwaa": null,
+      "Upper Denkyira East": {
+        "constituency": "Upper Denkyira East",
+        "mp": "Ankomah, Emelia",
+        "party": "NDC"
+      },
+      "Upper Denkyira West": {
+        "constituency": "Upper Denkyira West",
+        "mp": "Amoako-Gyampah, Rudolf",
+        "party": "NPP"
+      },
+      "Abetifi": {
+        "constituency": "Abetifi",
+        "mp": "Acheampong, Bryan",
+        "party": "NPP"
+      },
+      "Abirem": {
+        "constituency": "Abirem",
+        "mp": "Asuako Owiredu, Charles",
+        "party": "NPP"
+      },
+      "Abuakwa North": {
+        "constituency": "Abuakwa North",
+        "mp": "Addo-Frempong, Nana Ampaw Kwame",
+        "party": "NPP"
+      },
+      "Abuakwa South": {
+        "constituency": "Abuakwa South",
+        "mp": "Agyemang, Kingsley",
+        "party": "NPP"
+      },
+      "Achiase": null,
+      "Afram Plains North": null,
+      "Afram Plains South": {
+        "constituency": "Afram Plains South",
+        "mp": "Appiah, Boateng, Joseph",
+        "party": "NDC"
+      },
+      "Akim Oda": {
+        "constituency": "Akim Oda",
+        "mp": "Acquah, Akwasi Alexander",
+        "party": "NPP"
+      },
+      "Akim Swedru": null,
+      "Akropong": {
+        "constituency": "Akropong",
+        "mp": "Awuku, Sammi",
+        "party": "NPP"
+      },
+      "Akwapim South": null,
+      "Akwatia": {
+        "constituency": "Akwatia",
+        "mp": "Baidoo, Bernard Bediako",
+        "party": "NDC"
+      },
+      "Asene-Akroso-Manso": null,
+      "Asuogyaman": {
+        "constituency": "Asuogyaman",
+        "mp": "Ampem, Nyarko Thomas",
+        "party": "NDC"
+      },
+      "Atiwa East": null,
+      "Atiwa West": {
+        "constituency": "Atiwa West",
+        "mp": "Asante, Laurette Korkor",
+        "party": "NPP"
+      },
+      "Ayensuano": {
+        "constituency": "Ayensuano",
+        "mp": "Asiedu, Ida Adjoa",
+        "party": "NPP"
+      },
+      "Fanteakwa North": null,
+      "Fanteakwa South": null,
+      "Kade": {
+        "constituency": "Kade",
+        "mp": "Agyare, Alexander",
+        "party": "NPP"
+      },
+      "Lower Manya Krobo": null,
+      "Lower West Akim": null,
+      "Mpraeso": null,
+      "New Juaben North": null,
+      "New Juaben South": null,
+      "Nkawkaw": null,
+      "Nsawam Adoagyiri": {
+        "constituency": "Nsawam Adoagyiri",
+        "mp": "Annoh-Dompreh, Frank",
+        "party": "NPP"
+      },
+      "Ofoase-Ayirebi": null,
+      "Okere": {
+        "constituency": "Okere",
+        "mp": "Addo-Kenneth, Daniel Nana",
+        "party": "NPP"
+      },
+      "Suhum": {
+        "constituency": "Suhum",
+        "mp": "Aseidu Bekoe, Frank",
+        "party": "NPP"
+      },
+      "Upper Manya Krobo": null,
+      "Upper West Akim": null,
+      "Yilo Krobo": null,
+      "Ablekuma Central": null,
+      "Ablekuma North": {
+        "constituency": "Ablekuma North",
+        "mp": "Aubynn, Ewurabena",
+        "party": "NDC"
+      },
+      "Ablekuma South": null,
+      "Ablekuma West": {
+        "constituency": "Ablekuma West",
+        "mp": "Addo, Kweku",
+        "party": "NDC"
+      },
+      "Ada": null,
+      "Adenta": null,
+      "Amasaman": {
+        "constituency": "Amasaman",
+        "mp": "Afenyo, Sedem Kweku",
+        "party": "NDC"
+      },
+      "Anyaa-Sowutuom": null,
+      "Ashaiman": null,
+      "Ayawaso Central": null,
+      "Ayawaso East": {
+        "constituency": "Ayawaso East",
+        "mp": "Ahmed, Mohammed Baba Jamal",
+        "party": "NDC"
+      },
+      "Ayawaso North": null,
+      "Ayawaso West Wuogon": null,
+      "Bortianor-Ngleshie-Amanfro": {
+        "constituency": "Bortianor-Ngleshie-Amanfro",
+        "mp": "Akwetey, Okle Felix",
+        "party": "NDC"
+      },
+      "Dade Kotopon": null,
+      "Dome Kwabenya": {
+        "constituency": "Dome Kwabenya",
+        "mp": "Akurugu, Faustina Elikplim",
+        "party": "NDC"
+      },
+      "Domeabra-Obom": {
+        "constituency": "Domeabra-Obom",
+        "mp": "Awuku Yibor, Isaac",
+        "party": "NDC"
+      },
+      "Korle Klottey": null,
+      "Kpone-Katamanso": {
+        "constituency": "Kpone-Katamanso",
+        "mp": "Akuerteh, Tettey Joseph",
+        "party": "NDC"
+      },
+      "Krowor": null,
+      "Ledzokuku": null,
+      "Madina": null,
+      "Ningo-Prampram": null,
+      "Odododiodio": null,
+      "Okaikwei Central": {
+        "constituency": "Okaikwei Central",
+        "mp": "Boamah, Yaw Patrick",
+        "party": "NPP"
+      },
+      "Okaikwei North": {
+        "constituency": "Okaikwei North",
+        "mp": "Awuni,  Lardi  Theresa",
+        "party": "NDC"
+      },
+      "Okaikwei South": {
+        "constituency": "Okaikwei South",
+        "mp": "Adomako, Ernest",
+        "party": "NDC"
+      },
+      "Sege": {
+        "constituency": "Sege",
+        "mp": "Bessey, Daniel Keshi",
+        "party": "NDC"
+      },
+      "Shai-Osudoku": null,
+      "Tema Central": null,
+      "Tema East": {
+        "constituency": "Tema East",
+        "mp": "Ashai, Odamtten Isaac",
+        "party": "NDC"
+      },
+      "Tema West": null,
+      "Trobu": null,
+      "Weija Gbawe": null,
+      "Bimbilla": null,
+      "Gushegu": null,
+      "Karaga": {
+        "constituency": "Karaga",
+        "mp": "Adam, Amin Mohammed",
+        "party": "NPP"
+      },
+      "Kpandai": null,
+      "Kumbungu": {
+        "constituency": "Kumbungu",
+        "mp": "Adam, Hamza",
+        "party": "NDC"
+      },
+      "Mion": null,
+      "Nanton": {
+        "constituency": "Nanton",
+        "mp": "Abdul-Khaliq, Mohammed Sherif",
+        "party": "NDC"
+      },
+      "Saboba": null,
+      "Sagnarigu": null,
+      "Savelugu": null,
+      "Tamale Central": {
+        "constituency": "Tamale Central",
+        "mp": "Alidu, Seidu Mahama",
+        "party": "NDC"
+      },
+      "Tamale North": null,
+      "Tamale South": null,
+      "Tatale-Sanguli": null,
+      "Tolon": null,
+      "Wulensi": null,
+      "Yendi": {
+        "constituency": "Yendi",
+        "mp": "Abdul-Fatawu, Alhassan",
+        "party": "NDC"
+      },
+      "Zabzugu": null,
+      "Bunkpurugu": {
+        "constituency": "Bunkpurugu",
+        "mp": "Bandim, Abed-Nego",
+        "party": "NDC"
+      },
+      "Chereponi": {
+        "constituency": "Chereponi",
+        "mp": "Alajor, Seidu Alhassan",
+        "party": "NDC"
+      },
+      "Nalerigu Gambaga": null,
+      "Walewale": null,
+      "Yagaba-Kubori (Walewale West)": null,
+      "Yunyoo": null,
+      "Akan": null,
+      "Biakoye": null,
+      "Buem": null,
+      "Guan": null,
+      "Krachi East": null,
+      "Krachi Nchumuru": null,
+      "Krachi West": null,
+      "Nkwanta North": null,
+      "Nkwanta South": null,
+      "Bole Bamboi": null,
+      "Daboya-Mankarigu": null,
+      "Damango": null,
+      "Salaga North": null,
+      "Salaga South": null,
+      "Sawla-Tuna-Kalba": null,
+      "Yapei-Kusawgu": null,
+      "Bawku Central": null,
+      "Binduri": null,
+      "Bolgatanga Central": {
+        "constituency": "Bolgatanga Central",
+        "mp": "Adongo, Isaac",
+        "party": "NDC"
+      },
+      "Bolgatanga East": {
+        "constituency": "Bolgatanga East",
+        "mp": "Ayine, Akuritinga Dominic",
+        "party": "NDC"
+      },
+      "Bongo": {
+        "constituency": "Bongo",
+        "mp": "Bawaduah, Charles",
+        "party": "NDC"
+      },
+      "Builsa North": {
+        "constituency": "Builsa North",
+        "mp": "Agalga, James",
+        "party": "NDC"
+      },
+      "Builsa South": {
+        "constituency": "Builsa South",
+        "mp": "Apaak, Abas  Clement",
+        "party": "NDC"
+      },
+      "Chiana-Paga": {
+        "constituency": "Chiana-Paga",
+        "mp": "Alamzy, Nikyema Billa",
+        "party": "NDC"
+      },
+      "Garu": null,
+      "Nabdam": null,
+      "Navrongo Central": {
+        "constituency": "Navrongo Central",
+        "mp": "AKIBANGE AWORIGO, SIMON",
+        "party": "NDC"
+      },
+      "Pusiga": {
+        "constituency": "Pusiga",
+        "mp": "Ayamba, Ayii  Laadi",
+        "party": "NDC"
+      },
+      "Talensi": null,
+      "Tempane": {
+        "constituency": "Tempane",
+        "mp": "Akanvariba, Lamisi Lydia",
+        "party": "NDC"
+      },
+      "Zebilla": {
+        "constituency": "Zebilla",
+        "mp": "Alumire Ndebilla, Ebenezer",
+        "party": "NDC"
+      },
+      "Daffiama-Bussie-Issa": null,
+      "Jirapa": null,
+      "Lambussie": null,
+      "Lawra": null,
+      "Nadowli Kaleo": null,
+      "Nandom": null,
+      "Sissala East": {
+        "constituency": "Sissala East",
+        "mp": "Bataglia, Mohammed Issah",
+        "party": "NDC"
+      },
+      "Sissala West": null,
+      "Wa Central": null,
+      "Wa East": null,
+      "Wa West": null,
+      "Adaklu": {
+        "constituency": "Adaklu",
+        "mp": "Agbodza, Governs Kwame",
+        "party": "NDC"
+      },
+      "Afadjato South": null,
+      "Agotime-Ziope": {
+        "constituency": "Agotime-Ziope",
+        "mp": "Agbeve, Akwasi Charles",
+        "party": "NDC"
+      },
+      "Akatsi North": null,
+      "Akatsi South": {
+        "constituency": "Akatsi South",
+        "mp": "Ahiafor, Bernard",
+        "party": "NDC"
+      },
+      "Anlo": null,
+      "Central Tongu": null,
+      "Ho Central": null,
+      "Ho West": {
+        "constituency": "Ho West",
+        "mp": "Bedzrah, Kwasi Emmanuel",
+        "party": "NDC"
+      },
+      "Hohoe": null,
+      "Keta": null,
+      "Ketu North": {
+        "constituency": "Ketu North",
+        "mp": "Agbana, Eric Edem",
+        "party": "NDC"
+      },
+      "Ketu South": null,
+      "Kpando": null,
+      "North Dayi": null,
+      "North Tongu": {
+        "constituency": "North Tongu",
+        "mp": "Ablakwa, Okudzeto Samuel",
+        "party": "NDC"
+      },
+      "South Dayi": null,
+      "South Tongu": null,
+      "Ahanta West": {
+        "constituency": "Ahanta West",
+        "mp": "Bissue, Mavis Kuukua",
+        "party": "NDC"
+      },
+      "Amenfi Central": null,
+      "Amenfi East": {
+        "constituency": "Amenfi East",
+        "mp": "Amankwah, Nicholas",
+        "party": "NDC"
+      },
+      "Amenfi West": {
+        "constituency": "Amenfi West",
+        "mp": "Afful, Eric",
+        "party": "NDC"
+      },
+      "Effia": {
+        "constituency": "Effia",
+        "mp": "Boamah-Nyarko, Isaac",
+        "party": "NPP"
+      },
+      "Ellembelle": null,
+      "Essikado-Ketan": null,
+      "Evalue-Ajomoro-Gwira": null,
+      "Jomoro": null,
+      "Kwesimintsim": null,
+      "Mpohor": {
+        "constituency": "Mpohor",
+        "mp": "Bentil, Godfred Henry",
+        "party": "NDC"
+      },
+      "Prestea-Huni Valley": null,
+      "Sekondi": {
+        "constituency": "Sekondi",
+        "mp": "Armah, Blay Nyameke",
+        "party": "NDC"
+      },
+      "Shama": {
+        "constituency": "Shama",
+        "mp": "Arthur, Emelia",
+        "party": "NDC"
+      },
+      "Takoradi": null,
+      "Tarkwa-Nsuaem": null,
+      "Wassa East": null,
+      "Aowin": null,
+      "Bia East": {
+        "constituency": "Bia East",
+        "mp": "Acheampong, Richard",
+        "party": "NDC"
+      },
+      "Bia West": {
+        "constituency": "Bia West",
+        "mp": "Amadu, Tanko Mustapha",
+        "party": "NDC"
+      },
+      "Bibiani-Anhwiaso-Bekwai": {
+        "constituency": "Bibiani-Anhwiaso-Bekwai",
+        "mp": "Asamoah Brefo, Bright",
+        "party": "NDC"
+      },
+      "Bodi": {
+        "constituency": "Bodi",
+        "mp": "Ahi, Sampson",
+        "party": "NDC"
+      },
+      "Juabeso": null,
+      "Sefwi-Akontombra": null,
+      "Sefwi-Wiawso": {
+        "constituency": "Sefwi-Wiawso",
+        "mp": "Afful, Kofi Benteh",
+        "party": "NDC"
+      },
+      "Suaman": {
+        "constituency": "Suaman",
+        "mp": "Addy, Frederick",
+        "party": "NPP"
+      }
+    },
+    "search": {
+      "acc": [],
+      "TEMA": [
+        "Tema Central",
+        "Tema East",
+        "Tema West"
+      ],
+      "kum": [
+        "Kumawu",
+        "Berekum East",
+        "Berekum West",
+        "Asikuma-Odoben-Brakwa",
+        "Ekumfi",
+        "Ablekuma Central",
+        "Ablekuma North",
+        "Ablekuma South",
+        "Ablekuma West",
+        "Kumbungu"
+      ],
+      "zzz": [],
+      "north": [
+        "Asunafo North",
+        "Asutifi North",
+        "Tano North",
+        "Afigya Kwabre North",
+        "Ahafo Ano North",
+        "Asante-Akim North",
+        "Atwima-Nwabiagya North",
+        "Fomena (Adansi North)",
+        "Manhyia North",
+        "Offinso North",
+        "Jaman North",
+        "Kintampo North",
+        "Nkoranza North",
+        "Techiman North",
+        "Assin North",
+        "Cape Coast North",
+        "Abuakwa North",
+        "Afram Plains North",
+        "Fanteakwa North",
+        "New Juaben North",
+        "Ablekuma North",
+        "Ayawaso North",
+        "Okaikwei North",
+        "Tamale North",
+        "Nkwanta North",
+        "Salaga North",
+        "Builsa North",
+        "Akatsi North",
+        "Ketu North",
+        "North Dayi",
+        "North Tongu"
+      ]
+    },
+    "searchMPs": {
+      "mens": [
+        "Afigya Kwabre North",
+        "Techiman South"
+      ],
+      "ABLA": [
+        "North Tongu"
+      ],
+      "zzz": []
+    }
+  },
+  "officials": {
+    "primaryMinister": {
+      "Roads": "Ministry of Roads and Highways",
+      "Sanitation": "Ministry of Works, Housing and Water Resources",
+      "Utilities": "Ministry of Works, Housing and Water Resources",
+      "Safety": "Ministry of the Interior",
+      "Other": "Ministry of Health",
+      "roads": "Ministry of Roads and Highways",
+      "Health": "Ministry of Health",
+      "nope": null
+    },
+    "ministriesForCategory": {
+      "Roads": [
+        "Ministry of Roads and Highways",
+        "Ministry of Works, Housing and Water Resources",
+        "Ministry of Local Government, Chieftaincy and Religious Affairs",
+        "Ministry of Transport"
+      ],
+      "Sanitation": [
+        "Ministry of Works, Housing and Water Resources",
+        "Ministry of Local Government, Chieftaincy and Religious Affairs",
+        "Ministry of Environment, Science and Technology"
+      ],
+      "Utilities": [
+        "Ministry of Works, Housing and Water Resources",
+        "Ministry of Energy",
+        "Ministry of Local Government, Chieftaincy and Religious Affairs",
+        "Ministry of Communications, Digitalisation and Innovations"
+      ],
+      "Safety": [
+        "Ministry of the Interior",
+        "Ministry of Local Government, Chieftaincy and Religious Affairs",
+        "Ministry of Transport",
+        "Ministry of Gender, Children and Social Protection",
+        "Ministry of Defence",
+        "Attorney General and Ministry of Justice"
+      ],
+      "Other": [
+        "Ministry of Health",
+        "Ministry of Education",
+        "Ministry of Local Government, Chieftaincy and Religious Affairs",
+        "Ministry of Environment, Science and Technology",
+        "Ministry of Communications, Digitalisation and Innovations",
+        "Ministry of Gender, Children and Social Protection",
+        "Ministry of Sports and Recreation",
+        "Ministry of Youth Development and Empowerment",
+        "Ministry of Food and Agriculture",
+        "Ministry of Fisheries and Aquaculture",
+        "Ministry of Lands and Natural Resources",
+        "Ministry of Trade and Industry",
+        "Ministry of Labour, Jobs and Employment",
+        "Ministry of Tourism, Culture and Creative Arts",
+        "Ministry of Finance and Economic Planning",
+        "Ministry of Foreign Affairs",
+        "Attorney General and Ministry of Justice"
+      ]
+    },
+    "localOffice": [
+      {
+        "district": "Accra Metropolitan",
+        "constituency": "Ablekuma",
+        "region": "Greater Accra Region",
+        "result": "Office of the MCE/DCE, Accra Metropolitan MMDA"
+      },
+      {
+        "district": null,
+        "constituency": "Yendi",
+        "region": "Northern Region",
+        "result": "Office of the MCE/DCE, Yendi MMDA"
+      },
+      {
+        "district": "  ",
+        "constituency": " Yendi ",
+        "region": null,
+        "result": "Office of the MCE/DCE, Yendi MMDA"
+      },
+      {
+        "district": null,
+        "constituency": null,
+        "region": "Oti Region",
+        "result": "Office of the MCE/DCE, Oti Region"
+      },
+      {
+        "district": null,
+        "constituency": "",
+        "region": "",
+        "result": null
+      },
+      {
+        "district": null,
+        "constituency": null,
+        "region": null,
+        "result": null
+      },
+      {
+        "district": " Ho ",
+        "constituency": null,
+        "region": null,
+        "result": "Office of the MCE/DCE, Ho MMDA"
+      }
+    ]
+  },
+  "routing": [
+    {
+      "category": "Roads",
+      "title": "Pothole on Ring Road",
+      "description": "Large pothole near the hospital",
+      "department": "Roads & Highways",
+      "departmentCode": "roads",
+      "priority": "Medium",
+      "hours": 48
+    },
+    {
+      "category": "roads",
+      "title": "Bridge collapse reported",
+      "description": "The bridge is gone",
+      "department": "Roads & Highways",
+      "departmentCode": "roads",
+      "priority": "Critical",
+      "hours": 4
+    },
+    {
+      "category": "Sanitation",
+      "title": "Overflowing drain",
+      "description": "Flooding in the market area",
+      "department": "Sanitation",
+      "departmentCode": "sanitation",
+      "priority": "High",
+      "hours": 24
+    },
+    {
+      "category": "Utilities",
+      "title": "Broken street light",
+      "description": "Dark at night for weeks",
+      "department": "Utilities",
+      "departmentCode": "utilities",
+      "priority": "High",
+      "hours": 24
+    },
+    {
+      "category": "Safety",
+      "title": "Robbery hotspot",
+      "description": "Residents feel unsafe at night",
+      "department": "Public Safety",
+      "departmentCode": "safety",
+      "priority": "Critical",
+      "hours": 4
+    },
+    {
+      "category": "Safety",
+      "title": "Serious crime",
+      "description": "Happens every weekend",
+      "department": "Public Safety",
+      "departmentCode": "safety",
+      "priority": "High",
+      "hours": 24
+    },
+    {
+      "category": "Other",
+      "title": "School roof leaking",
+      "description": "Classroom unusable in rain",
+      "department": "Education",
+      "departmentCode": "education",
+      "priority": "Medium",
+      "hours": 48
+    },
+    {
+      "category": "Other",
+      "title": "Noise at night",
+      "description": "Loud music every evening",
+      "department": "General Administration",
+      "departmentCode": "general",
+      "priority": "Medium",
+      "hours": 48
+    },
+    {
+      "category": "other",
+      "title": "Urgent help with park",
+      "description": "Trees fell over the path",
+      "department": "Environmental Protection",
+      "departmentCode": "environment",
+      "priority": "Critical",
+      "hours": 4
+    },
+    {
+      "category": "Other",
+      "title": "Clinic without staff",
+      "description": "No nurse since January",
+      "department": "Health Services",
+      "departmentCode": "healthcare",
+      "priority": "Medium",
+      "hours": 48
+    },
+    {
+      "category": "Other",
+      "title": "Firewood sellers",
+      "description": "Blocking the pavement",
+      "department": "Roads & Highways",
+      "departmentCode": "roads",
+      "priority": "Critical",
+      "hours": 4
+    }
+  ],
+  "levels": [
+    {
+      "points": 0,
+      "level": 1,
+      "title": "Newcomer",
+      "toNext": 300
+    },
+    {
+      "points": 1,
+      "level": 1,
+      "title": "Newcomer",
+      "toNext": 299
+    },
+    {
+      "points": 99,
+      "level": 1,
+      "title": "Newcomer",
+      "toNext": 201
+    },
+    {
+      "points": 100,
+      "level": 2,
+      "title": "Participant",
+      "toNext": 500
+    },
+    {
+      "points": 299,
+      "level": 2,
+      "title": "Participant",
+      "toNext": 301
+    },
+    {
+      "points": 300,
+      "level": 3,
+      "title": "Contributor",
+      "toNext": 700
+    },
+    {
+      "points": 599,
+      "level": 3,
+      "title": "Contributor",
+      "toNext": 401
+    },
+    {
+      "points": 600,
+      "level": 4,
+      "title": "Advocate",
+      "toNext": 900
+    },
+    {
+      "points": 999,
+      "level": 4,
+      "title": "Advocate",
+      "toNext": 501
+    },
+    {
+      "points": 1000,
+      "level": 5,
+      "title": "Influencer",
+      "toNext": 1500
+    },
+    {
+      "points": 1499,
+      "level": 5,
+      "title": "Influencer",
+      "toNext": 1001
+    },
+    {
+      "points": 1500,
+      "level": 6,
+      "title": "Leader",
+      "toNext": 2500
+    },
+    {
+      "points": 2499,
+      "level": 6,
+      "title": "Leader",
+      "toNext": 1501
+    },
+    {
+      "points": 2500,
+      "level": 7,
+      "title": "Champion",
+      "toNext": 3500
+    },
+    {
+      "points": 3999,
+      "level": 7,
+      "title": "Champion",
+      "toNext": 2001
+    },
+    {
+      "points": 4000,
+      "level": 8,
+      "title": "Expert",
+      "toNext": 5000
+    },
+    {
+      "points": 5999,
+      "level": 8,
+      "title": "Expert",
+      "toNext": 3001
+    },
+    {
+      "points": 6000,
+      "level": 9,
+      "title": "Master",
+      "toNext": 9000
+    },
+    {
+      "points": 8999,
+      "level": 9,
+      "title": "Master",
+      "toNext": 6001
+    },
+    {
+      "points": 9000,
+      "level": 10,
+      "title": "Civic Legend",
+      "toNext": 0
+    },
+    {
+      "points": 20000,
+      "level": 10,
+      "title": "Civic Legend",
+      "toNext": 0
+    }
+  ],
+  "quiz": [
+    {
+      "correct": 0,
+      "total": 1,
+      "points": 0,
+      "totalAfterFirstQuizBadge": 15
+    },
+    {
+      "correct": 1,
+      "total": 1,
+      "points": 50,
+      "totalAfterFirstQuizBadge": 65
+    },
+    {
+      "correct": 0,
+      "total": 2,
+      "points": 0,
+      "totalAfterFirstQuizBadge": 15
+    },
+    {
+      "correct": 1,
+      "total": 2,
+      "points": 25,
+      "totalAfterFirstQuizBadge": 40
+    },
+    {
+      "correct": 2,
+      "total": 2,
+      "points": 50,
+      "totalAfterFirstQuizBadge": 65
+    },
+    {
+      "correct": 1,
+      "total": 3,
+      "points": 17,
+      "totalAfterFirstQuizBadge": 32
+    },
+    {
+      "correct": 2,
+      "total": 3,
+      "points": 33,
+      "totalAfterFirstQuizBadge": 48
+    },
+    {
+      "correct": 1,
+      "total": 4,
+      "points": 13,
+      "totalAfterFirstQuizBadge": 28
+    },
+    {
+      "correct": 3,
+      "total": 4,
+      "points": 38,
+      "totalAfterFirstQuizBadge": 53
+    },
+    {
+      "correct": 3,
+      "total": 8,
+      "points": 19,
+      "totalAfterFirstQuizBadge": 34
+    },
+    {
+      "correct": 5,
+      "total": 7,
+      "points": 36,
+      "totalAfterFirstQuizBadge": 51
+    }
+  ],
+  "badges": [
+    {
+      "reportCount": 0,
+      "voteCount": 0,
+      "commentCount": 0,
+      "isVerified": false,
+      "codes": [],
+      "points": 0
+    },
+    {
+      "reportCount": 1,
+      "voteCount": 0,
+      "commentCount": 0,
+      "isVerified": false,
+      "codes": [
+        "first_report"
+      ],
+      "points": 10
+    },
+    {
+      "reportCount": 9,
+      "voteCount": 9,
+      "commentCount": 0,
+      "isVerified": false,
+      "codes": [
+        "first_report"
+      ],
+      "points": 10
+    },
+    {
+      "reportCount": 10,
+      "voteCount": 10,
+      "commentCount": 1,
+      "isVerified": false,
+      "codes": [
+        "first_report",
+        "ten_reports",
+        "first_comment",
+        "helpful"
+      ],
+      "points": 95
+    },
+    {
+      "reportCount": 50,
+      "voteCount": 50,
+      "commentCount": 3,
+      "isVerified": true,
+      "codes": [
+        "first_report",
+        "ten_reports",
+        "fifty_reports",
+        "first_comment",
+        "helpful",
+        "influencer",
+        "verified"
+      ],
+      "points": 495
+    },
+    {
+      "reportCount": 100,
+      "voteCount": 49,
+      "commentCount": 0,
+      "isVerified": true,
+      "codes": [
+        "first_report",
+        "ten_reports",
+        "fifty_reports",
+        "hundred_reports",
+        "helpful",
+        "verified"
+      ],
+      "points": 890
+    }
+  ],
+  "stats": [
+    {
+      "issues": [],
+      "stats": {
+        "total": 0,
+        "resolved": 0,
+        "inProgress": 0,
+        "submitted": 0,
+        "acknowledged": 0,
+        "resolutionRate": "0.0",
+        "categories": {}
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        }
+      ],
+      "stats": {
+        "total": 1,
+        "resolved": 0,
+        "inProgress": 0,
+        "submitted": 1,
+        "acknowledged": 0,
+        "resolutionRate": "0.0",
+        "categories": {
+          "roads": 1
+        }
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "in_progress",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        }
+      ],
+      "stats": {
+        "total": 7,
+        "resolved": 3,
+        "inProgress": 1,
+        "submitted": 2,
+        "acknowledged": 1,
+        "resolutionRate": "42.9",
+        "categories": {
+          "utilities": 2,
+          "sanitation": 3,
+          "roads": 2
+        }
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        }
+      ],
+      "stats": {
+        "total": 3,
+        "resolved": 1,
+        "inProgress": 0,
+        "submitted": 1,
+        "acknowledged": 1,
+        "resolutionRate": "33.3",
+        "categories": {
+          "roads": 2,
+          "sanitation": 1
+        }
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "in_progress",
+          "category": "utilities"
+        },
+        {
+          "status": "in_progress",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        }
+      ],
+      "stats": {
+        "total": 8,
+        "resolved": 1,
+        "inProgress": 2,
+        "submitted": 5,
+        "acknowledged": 0,
+        "resolutionRate": "12.5",
+        "categories": {
+          "roads": 4,
+          "utilities": 2,
+          "sanitation": 2
+        }
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "acknowledged",
+          "category": "utilities"
+        },
+        {
+          "status": "in_progress",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        }
+      ],
+      "stats": {
+        "total": 8,
+        "resolved": 2,
+        "inProgress": 1,
+        "submitted": 3,
+        "acknowledged": 2,
+        "resolutionRate": "25.0",
+        "categories": {
+          "sanitation": 3,
+          "roads": 2,
+          "utilities": 3
+        }
+      }
+    },
+    {
+      "issues": [
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "submitted",
+          "category": "sanitation"
+        },
+        {
+          "status": "submitted",
+          "category": "utilities"
+        },
+        {
+          "status": "submitted",
+          "category": "roads"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "acknowledged",
+          "category": "utilities"
+        },
+        {
+          "status": "acknowledged",
+          "category": "roads"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "acknowledged",
+          "category": "utilities"
+        },
+        {
+          "status": "acknowledged",
+          "category": "roads"
+        },
+        {
+          "status": "acknowledged",
+          "category": "sanitation"
+        },
+        {
+          "status": "in_progress",
+          "category": "utilities"
+        },
+        {
+          "status": "in_progress",
+          "category": "roads"
+        },
+        {
+          "status": "in_progress",
+          "category": "sanitation"
+        },
+        {
+          "status": "in_progress",
+          "category": "utilities"
+        },
+        {
+          "status": "in_progress",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        },
+        {
+          "status": "resolved",
+          "category": "roads"
+        },
+        {
+          "status": "resolved",
+          "category": "sanitation"
+        },
+        {
+          "status": "resolved",
+          "category": "utilities"
+        }
+      ],
+      "stats": {
+        "total": 40,
+        "resolved": 15,
+        "inProgress": 5,
+        "submitted": 13,
+        "acknowledged": 7,
+        "resolutionRate": "37.5",
+        "categories": {
+          "utilities": 13,
+          "sanitation": 13,
+          "roads": 14
+        }
+      }
+    }
+  ],
+  "upvoteToggle": {
+    "start": 3,
+    "after": [
+      4,
+      3,
+      4
+    ]
+  },
+  "statusProgress": {
+    "submitted": 0.25,
+    "acknowledged": 0.5,
+    "in_progress": 0.75,
+    "resolved": 1.0,
+    "x": 0.0
+  },
+  "initials": {
+    "Ama Boateng": "AB",
+    "kwame": "K",
+    "Kofi Annan Mensah": "KA",
+    "": "U"
+  },
+  "isOfficial": {
+    "citizen": false,
+    "official": true,
+    "admin": true,
+    "ngo": false,
+    "mp": true,
+    "regional_minister": true,
+    "cabinet_minister": true,
+    "local_assembly": true
+  },
+  "agencyStatus": {
+    "received": {
+      "label": "Received",
+      "color": "#2196F3"
+    },
+    "reviewing": {
+      "label": "Under Review",
+      "color": "#FF9800"
+    },
+    "in_progress": {
+      "label": "In Progress",
+      "color": "#FFC107"
+    },
+    "completed": {
+      "label": "Completed",
+      "color": "#4CAF50"
+    },
+    "on_hold": {
+      "label": "On Hold",
+      "color": "#F44336"
+    },
+    "x": {
+      "label": "Unknown",
+      "color": "#9E9E9E"
+    }
+  },
+  "ghanaCardFormat": {
+    "GHA-123456789-0": true,
+    "gha-123456789-0": true,
+    "GHA-12345678-0": false,
+    "GHA-ABCDEFGHI-Z": true,
+    "GHA123456789-0": false,
+    "": false,
+    "XGHA-123456789-0": false
+  }
+}

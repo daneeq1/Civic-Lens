@@ -1,0 +1,68 @@
+/* Only opacity, transform and clip-path move, so nothing is laid out again. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+@keyframes slide-right {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes shimmer {
+  50% {
+    opacity: 0.45;
+  }
+}
+@utility animate-rise {
+  animation: rise 360ms var(--ease-out-expo) backwards;
+}
+@utility animate-page {
+  animation: appear var(--duration-normal) ease-out backwards;
+}
+@utility animate-drop {
+  animation: drop 180ms var(--ease-out-expo) backwards;
+}
+@utility animate-drawer {
+  animation: slide-right 320ms var(--ease-out-expo) backwards;
+}
+@utility animate-grow {
+  transform-origin: left;
+  animation: grow 700ms var(--ease-out-expo) backwards;
+}
+@utility animate-shimmer {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+dialog[open]::backdrop {
+  animation: appear var(--duration-normal) ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

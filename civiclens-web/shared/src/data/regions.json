@@ -1,0 +1,1510 @@
+[
+  {
+    "name": "Ahafo Region",
+    "latitude": 7.0833,
+    "longitude": -2.3833,
+    "zoom": 9.5,
+    "constituencies": [
+      {
+        "name": "Asunafo North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Asunafo South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Asutifi North",
+        "mp": "Addo, Ebenezer Kwaku",
+        "party": "NDC"
+      },
+      {
+        "name": "Asutifi South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tano North",
+        "mp": "Boako, Gideon  Ph.D, Ch.FE",
+        "party": "NPP"
+      },
+      {
+        "name": "Tano South",
+        "mp": "Asiedu, Charles",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Ashanti Region",
+    "latitude": 6.747,
+    "longitude": -1.5209,
+    "zoom": 8.5,
+    "constituencies": [
+      {
+        "name": "Adansi-Akrofuom",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Adansi-Asokwa",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Afigya Kwabre North",
+        "mp": "Adomako-Mensah, Collins",
+        "party": "NPP"
+      },
+      {
+        "name": "Afigya Kwabre South",
+        "mp": "Appianimaa Salam, Damata Ama",
+        "party": "NPP"
+      },
+      {
+        "name": "Afigya Sekyere East",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Ahafo Ano North",
+        "mp": "Agyemang-Prempeh, Eric Nana",
+        "party": "NPP"
+      },
+      {
+        "name": "Ahafo Ano South East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ahafo Ano South West",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Asante-Akim Central",
+        "mp": "Anyimadu-Antwi, Kwame",
+        "party": "NPP"
+      },
+      {
+        "name": "Asante-Akim North",
+        "mp": "",
+        "party": "IND"
+      },
+      {
+        "name": "Asante-Akim South",
+        "mp": "Asante-Boateng, Kwaku",
+        "party": "NPP"
+      },
+      {
+        "name": "Asawase",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Asokwa",
+        "mp": "Appiagyei, Patricia",
+        "party": "NPP"
+      },
+      {
+        "name": "Atwima-Kwanwoma",
+        "mp": "Amankwa-Manu, Kofi",
+        "party": "NPP"
+      },
+      {
+        "name": "Atwima-Mponua",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Atwima-Nwabiagya North",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Atwima-Nwabiagya South",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Bantama",
+        "mp": "Asenso-Boakye, Francis",
+        "party": "NPP"
+      },
+      {
+        "name": "Bekwai",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Bosome-Freho",
+        "mp": "Asafo-Adjei Ayeh, Nana",
+        "party": "NPP"
+      },
+      {
+        "name": "Bosomtwe",
+        "mp": "Adutwum, Osei Yaw",
+        "party": "NPP"
+      },
+      {
+        "name": "Effiduase-Asokore",
+        "mp": "Afriye, Nana Ayew",
+        "party": "NPP"
+      },
+      {
+        "name": "Ejisu",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Ejura-Sekyedumase",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Fomena (Adansi North)",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Juaben",
+        "mp": "Berepong Owusu-Akyaw, Francis Kwabena",
+        "party": "NPP"
+      },
+      {
+        "name": "Kumawu",
+        "mp": "Anim, Ernest Yaw",
+        "party": "NPP"
+      },
+      {
+        "name": "Kwabre East",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Kwadaso",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Mampong",
+        "mp": "Ampratwum-Sarpong, Kwaku",
+        "party": "NPP"
+      },
+      {
+        "name": "Manhyia North",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Manhyia South",
+        "mp": "Baffour Awuah, Nana Agyei",
+        "party": "NPP"
+      },
+      {
+        "name": "Manso Edubia",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Manso Nkwanta",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "New Edubease",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nhyiaeso",
+        "mp": "Amoah, Stephen",
+        "party": "NPP"
+      },
+      {
+        "name": "Nsuta-Kwamang-Beposo",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Obuasi East",
+        "mp": "Boakye-Yiadom, Patrick",
+        "party": "NPP"
+      },
+      {
+        "name": "Obuasi West",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Odotobri",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Offinso North",
+        "mp": "Asamoah, Fred Kyei",
+        "party": "NPP"
+      },
+      {
+        "name": "Offinso South",
+        "mp": "Asare Bediako, Vincent",
+        "party": "NPP"
+      },
+      {
+        "name": "Oforikrom",
+        "mp": "Aidoo, Michael Kwasi",
+        "party": "NPP"
+      },
+      {
+        "name": "Old Tafo",
+        "mp": "Assafuah, Ekow Vincent",
+        "party": "NPP"
+      },
+      {
+        "name": "Sekyere Afram Plains",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Suame",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Subin",
+        "mp": "",
+        "party": "NPP"
+      }
+    ]
+  },
+  {
+    "name": "Bono Region",
+    "latitude": 7.5,
+    "longitude": -2.5,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Banda Ahenkro",
+        "mp": "Ahmed, Ibrahim",
+        "party": "NDC"
+      },
+      {
+        "name": "Berekum East",
+        "mp": "Ampaabeng Kyeremeh, Simon",
+        "party": "NDC"
+      },
+      {
+        "name": "Berekum West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Dormaa Central",
+        "mp": "Adu Jack, John Kwame",
+        "party": "NDC"
+      },
+      {
+        "name": "Dormaa East",
+        "mp": "Amma, Owusuah Rachel",
+        "party": "NDC"
+      },
+      {
+        "name": "Dormaa West",
+        "mp": "Asamoah, Vincent Oppong",
+        "party": "NDC"
+      },
+      {
+        "name": "Jaman North",
+        "mp": "Ahenkwah, Yaw Frederick",
+        "party": "NDC"
+      },
+      {
+        "name": "Jaman South",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Sunyani East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sunyani West",
+        "mp": "Amankwah, Millicent Yeboah",
+        "party": "NDC"
+      },
+      {
+        "name": "Tain",
+        "mp": "Adama, Sulemana",
+        "party": "NDC"
+      },
+      {
+        "name": "Wenchi",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Bono East Region",
+    "latitude": 7.75,
+    "longitude": -1.05,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Atebubu-Amantin",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Kintampo North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Kintampo South",
+        "mp": "Adjei, Felicia",
+        "party": "NDC"
+      },
+      {
+        "name": "Nkoranza North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nkoranza South",
+        "mp": "Agyekum, Kwadwo Emmanuel",
+        "party": "NDC"
+      },
+      {
+        "name": "Pru East",
+        "mp": "Boam, Emmanuel Kwaku",
+        "party": "NDC"
+      },
+      {
+        "name": "Pru West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sene East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sene West",
+        "mp": "Ampofo, Twumasi Kwame",
+        "party": "NDC"
+      },
+      {
+        "name": "Techiman North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Techiman South",
+        "mp": "Adjei-Mensah, Korsah Martin",
+        "party": "NPP"
+      }
+    ]
+  },
+  {
+    "name": "Central Region",
+    "latitude": 5.5,
+    "longitude": -1.0,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Abura-Asebu-Kwamankese",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Agona East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Agona West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ajumako-Enyan-Essiam",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Asikuma-Odoben-Brakwa",
+        "mp": "Alhassan, Kobina Ghansah",
+        "party": "NDC"
+      },
+      {
+        "name": "Assin Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Assin North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Assin South",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Awutu-Senya East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Awutu-Senya West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Cape Coast North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Cape Coast South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Effutu",
+        "mp": "Afenyo-Markin, Alexander",
+        "party": "NPP"
+      },
+      {
+        "name": "Ekumfi",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Gomoa Central",
+        "mp": "",
+        "party": "IND"
+      },
+      {
+        "name": "Gomoa East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Gomoa West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Hemang Lower Denkyira",
+        "mp": "Agyinsam, Lawrence",
+        "party": "NPP"
+      },
+      {
+        "name": "Komenda-Edina-Eguafo-Abirem",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Mfantseman",
+        "mp": "Arhin, Ebenezer Prince",
+        "party": "NDC"
+      },
+      {
+        "name": "Twifo-Atii Morkwaa",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Upper Denkyira East",
+        "mp": "Ankomah, Emelia",
+        "party": "NDC"
+      },
+      {
+        "name": "Upper Denkyira West",
+        "mp": "Amoako-Gyampah, Rudolf",
+        "party": "NPP"
+      }
+    ]
+  },
+  {
+    "name": "Eastern Region",
+    "latitude": 6.5,
+    "longitude": -0.5,
+    "zoom": 8.5,
+    "constituencies": [
+      {
+        "name": "Abetifi",
+        "mp": "Acheampong, Bryan",
+        "party": "NPP"
+      },
+      {
+        "name": "Abirem",
+        "mp": "Asuako Owiredu, Charles",
+        "party": "NPP"
+      },
+      {
+        "name": "Abuakwa North",
+        "mp": "Addo-Frempong, Nana Ampaw Kwame",
+        "party": "NPP"
+      },
+      {
+        "name": "Abuakwa South",
+        "mp": "Agyemang, Kingsley",
+        "party": "NPP"
+      },
+      {
+        "name": "Achiase",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Afram Plains North",
+        "mp": "",
+        "party": "IND"
+      },
+      {
+        "name": "Afram Plains South",
+        "mp": "Appiah, Boateng, Joseph",
+        "party": "NDC"
+      },
+      {
+        "name": "Akim Oda",
+        "mp": "Acquah, Akwasi Alexander",
+        "party": "NPP"
+      },
+      {
+        "name": "Akim Swedru",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Akropong",
+        "mp": "Awuku, Sammi",
+        "party": "NPP"
+      },
+      {
+        "name": "Akwapim South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Akwatia",
+        "mp": "Baidoo, Bernard Bediako",
+        "party": "NDC"
+      },
+      {
+        "name": "Asene-Akroso-Manso",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Asuogyaman",
+        "mp": "Ampem, Nyarko Thomas",
+        "party": "NDC"
+      },
+      {
+        "name": "Atiwa East",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Atiwa West",
+        "mp": "Asante, Laurette Korkor",
+        "party": "NPP"
+      },
+      {
+        "name": "Ayensuano",
+        "mp": "Asiedu, Ida Adjoa",
+        "party": "NPP"
+      },
+      {
+        "name": "Fanteakwa North",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Fanteakwa South",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Kade",
+        "mp": "Agyare, Alexander",
+        "party": "NPP"
+      },
+      {
+        "name": "Lower Manya Krobo",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Lower West Akim",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Mpraeso",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "New Juaben North",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "New Juaben South",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Nkawkaw",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Nsawam Adoagyiri",
+        "mp": "Annoh-Dompreh, Frank",
+        "party": "NPP"
+      },
+      {
+        "name": "Ofoase-Ayirebi",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Okere",
+        "mp": "Addo-Kenneth, Daniel Nana",
+        "party": "NPP"
+      },
+      {
+        "name": "Suhum",
+        "mp": "Aseidu Bekoe, Frank",
+        "party": "NPP"
+      },
+      {
+        "name": "Upper Manya Krobo",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Upper West Akim",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Yilo Krobo",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Greater Accra Region",
+    "latitude": 5.6037,
+    "longitude": -0.187,
+    "zoom": 10.0,
+    "constituencies": [
+      {
+        "name": "Ablekuma Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ablekuma North",
+        "mp": "Aubynn, Ewurabena",
+        "party": "NDC"
+      },
+      {
+        "name": "Ablekuma South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ablekuma West",
+        "mp": "Addo, Kweku",
+        "party": "NDC"
+      },
+      {
+        "name": "Ada",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Adenta",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Amasaman",
+        "mp": "Afenyo, Sedem Kweku",
+        "party": "NDC"
+      },
+      {
+        "name": "Anyaa-Sowutuom",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Ashaiman",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ayawaso Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ayawaso East",
+        "mp": "Ahmed, Mohammed Baba Jamal",
+        "party": "NDC"
+      },
+      {
+        "name": "Ayawaso North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ayawaso West Wuogon",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Bortianor-Ngleshie-Amanfro",
+        "mp": "Akwetey, Okle Felix",
+        "party": "NDC"
+      },
+      {
+        "name": "Dade Kotopon",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Dome Kwabenya",
+        "mp": "Akurugu, Faustina Elikplim",
+        "party": "NDC"
+      },
+      {
+        "name": "Domeabra-Obom",
+        "mp": "Awuku Yibor, Isaac",
+        "party": "NDC"
+      },
+      {
+        "name": "Korle Klottey",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Kpone-Katamanso",
+        "mp": "Akuerteh, Tettey Joseph",
+        "party": "NDC"
+      },
+      {
+        "name": "Krowor",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ledzokuku",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Madina",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ningo-Prampram",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Odododiodio",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Okaikwei Central",
+        "mp": "Boamah, Yaw Patrick",
+        "party": "NPP"
+      },
+      {
+        "name": "Okaikwei North",
+        "mp": "Awuni,  Lardi  Theresa",
+        "party": "NDC"
+      },
+      {
+        "name": "Okaikwei South",
+        "mp": "Adomako, Ernest",
+        "party": "NDC"
+      },
+      {
+        "name": "Sege",
+        "mp": "Bessey, Daniel Keshi",
+        "party": "NDC"
+      },
+      {
+        "name": "Shai-Osudoku",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tema Central",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Tema East",
+        "mp": "Ashai, Odamtten Isaac",
+        "party": "NDC"
+      },
+      {
+        "name": "Tema West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Trobu",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Weija Gbawe",
+        "mp": "",
+        "party": "NPP"
+      }
+    ]
+  },
+  {
+    "name": "Northern Region",
+    "latitude": 9.5,
+    "longitude": -0.5,
+    "zoom": 8.5,
+    "constituencies": [
+      {
+        "name": "Bimbilla",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Gushegu",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Karaga",
+        "mp": "Adam, Amin Mohammed",
+        "party": "NPP"
+      },
+      {
+        "name": "Kpandai",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Kumbungu",
+        "mp": "Adam, Hamza",
+        "party": "NDC"
+      },
+      {
+        "name": "Mion",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nanton",
+        "mp": "Abdul-Khaliq, Mohammed Sherif",
+        "party": "NDC"
+      },
+      {
+        "name": "Saboba",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sagnarigu",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Savelugu",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Tamale Central",
+        "mp": "Alidu, Seidu Mahama",
+        "party": "NDC"
+      },
+      {
+        "name": "Tamale North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tamale South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tatale-Sanguli",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tolon",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Wulensi",
+        "mp": "",
+        "party": "IND"
+      },
+      {
+        "name": "Yendi",
+        "mp": "Abdul-Fatawu, Alhassan",
+        "party": "NDC"
+      },
+      {
+        "name": "Zabzugu",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "North East Region",
+    "latitude": 10.5,
+    "longitude": -0.25,
+    "zoom": 9.5,
+    "constituencies": [
+      {
+        "name": "Bunkpurugu",
+        "mp": "Bandim, Abed-Nego",
+        "party": "NDC"
+      },
+      {
+        "name": "Chereponi",
+        "mp": "Alajor, Seidu Alhassan",
+        "party": "NDC"
+      },
+      {
+        "name": "Nalerigu Gambaga",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Walewale",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Yagaba-Kubori (Walewale West)",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Yunyoo",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Oti Region",
+    "latitude": 7.5,
+    "longitude": 0.3,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Akan",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Biakoye",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Buem",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Guan",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Krachi East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Krachi Nchumuru",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Krachi West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nkwanta North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nkwanta South",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Savannah Region",
+    "latitude": 9.0,
+    "longitude": -1.8,
+    "zoom": 8.5,
+    "constituencies": [
+      {
+        "name": "Bole Bamboi",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Daboya-Mankarigu",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Damango",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Salaga North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Salaga South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sawla-Tuna-Kalba",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Yapei-Kusawgu",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Upper East Region",
+    "latitude": 10.7,
+    "longitude": -0.982,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Bawku Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Binduri",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Bolgatanga Central",
+        "mp": "Adongo, Isaac",
+        "party": "NDC"
+      },
+      {
+        "name": "Bolgatanga East",
+        "mp": "Ayine, Akuritinga Dominic",
+        "party": "NDC"
+      },
+      {
+        "name": "Bongo",
+        "mp": "Bawaduah, Charles",
+        "party": "NDC"
+      },
+      {
+        "name": "Builsa North",
+        "mp": "Agalga, James",
+        "party": "NDC"
+      },
+      {
+        "name": "Builsa South",
+        "mp": "Apaak, Abas  Clement",
+        "party": "NDC"
+      },
+      {
+        "name": "Chiana-Paga",
+        "mp": "Alamzy, Nikyema Billa",
+        "party": "NDC"
+      },
+      {
+        "name": "Garu",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nabdam",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Navrongo Central",
+        "mp": "AKIBANGE AWORIGO, SIMON",
+        "party": "NDC"
+      },
+      {
+        "name": "Pusiga",
+        "mp": "Ayamba, Ayii  Laadi",
+        "party": "NDC"
+      },
+      {
+        "name": "Talensi",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Tempane",
+        "mp": "Akanvariba, Lamisi Lydia",
+        "party": "NDC"
+      },
+      {
+        "name": "Zebilla",
+        "mp": "Alumire Ndebilla, Ebenezer",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Upper West Region",
+    "latitude": 10.25,
+    "longitude": -2.15,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Daffiama-Bussie-Issa",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Jirapa",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Lambussie",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Lawra",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nadowli Kaleo",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Nandom",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sissala East",
+        "mp": "Bataglia, Mohammed Issah",
+        "party": "NDC"
+      },
+      {
+        "name": "Sissala West",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Wa Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Wa East",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Wa West",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Volta Region",
+    "latitude": 6.6,
+    "longitude": 0.45,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Adaklu",
+        "mp": "Agbodza, Governs Kwame",
+        "party": "NDC"
+      },
+      {
+        "name": "Afadjato South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Agotime-Ziope",
+        "mp": "Agbeve, Akwasi Charles",
+        "party": "NDC"
+      },
+      {
+        "name": "Akatsi North",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Akatsi South",
+        "mp": "Ahiafor, Bernard",
+        "party": "NDC"
+      },
+      {
+        "name": "Anlo",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Central Tongu",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ho Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ho West",
+        "mp": "Bedzrah, Kwasi Emmanuel",
+        "party": "NDC"
+      },
+      {
+        "name": "Hohoe",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Keta",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Ketu North",
+        "mp": "Agbana, Eric Edem",
+        "party": "NDC"
+      },
+      {
+        "name": "Ketu South",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Kpando",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "North Dayi",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "North Tongu",
+        "mp": "Ablakwa, Okudzeto Samuel",
+        "party": "NDC"
+      },
+      {
+        "name": "South Dayi",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "South Tongu",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Western Region",
+    "latitude": 5.0,
+    "longitude": -1.85,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Ahanta West",
+        "mp": "Bissue, Mavis Kuukua",
+        "party": "NDC"
+      },
+      {
+        "name": "Amenfi Central",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Amenfi East",
+        "mp": "Amankwah, Nicholas",
+        "party": "NDC"
+      },
+      {
+        "name": "Amenfi West",
+        "mp": "Afful, Eric",
+        "party": "NDC"
+      },
+      {
+        "name": "Effia",
+        "mp": "Boamah-Nyarko, Isaac",
+        "party": "NPP"
+      },
+      {
+        "name": "Ellembelle",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Essikado-Ketan",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Evalue-Ajomoro-Gwira",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Jomoro",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Kwesimintsim",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Mpohor",
+        "mp": "Bentil, Godfred Henry",
+        "party": "NDC"
+      },
+      {
+        "name": "Prestea-Huni Valley",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sekondi",
+        "mp": "Armah, Blay Nyameke",
+        "party": "NDC"
+      },
+      {
+        "name": "Shama",
+        "mp": "Arthur, Emelia",
+        "party": "NDC"
+      },
+      {
+        "name": "Takoradi",
+        "mp": "",
+        "party": "NPP"
+      },
+      {
+        "name": "Tarkwa-Nsuaem",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Wassa East",
+        "mp": "",
+        "party": "NDC"
+      }
+    ]
+  },
+  {
+    "name": "Western North Region",
+    "latitude": 6.3,
+    "longitude": -2.4,
+    "zoom": 9.0,
+    "constituencies": [
+      {
+        "name": "Aowin",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Bia East",
+        "mp": "Acheampong, Richard",
+        "party": "NDC"
+      },
+      {
+        "name": "Bia West",
+        "mp": "Amadu, Tanko Mustapha",
+        "party": "NDC"
+      },
+      {
+        "name": "Bibiani-Anhwiaso-Bekwai",
+        "mp": "Asamoah Brefo, Bright",
+        "party": "NDC"
+      },
+      {
+        "name": "Bodi",
+        "mp": "Ahi, Sampson",
+        "party": "NDC"
+      },
+      {
+        "name": "Juabeso",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sefwi-Akontombra",
+        "mp": "",
+        "party": "NDC"
+      },
+      {
+        "name": "Sefwi-Wiawso",
+        "mp": "Afful, Kofi Benteh",
+        "party": "NDC"
+      },
+      {
+        "name": "Suaman",
+        "mp": "Addy, Frederick",
+        "party": "NPP"
+      }
+    ]
+  }
+]

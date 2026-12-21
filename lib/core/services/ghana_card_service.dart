@@ -76,25 +76,14 @@ class GhanaCardVerificationResult {
 }
 
 /// Service for Ghana Card (National ID) verification
-/// Integrates with Ghana's National Identification Authority (NIA) API
 class GhanaCardService {
-  // In production, this would be the actual NIA API endpoint
-  // ignore: unused_field
-  static const String _baseUrl = 'https://api.nia.gov.gh/v1';
-  
-  // API configuration
-  String? _apiKey;
   bool _isInitialized = false;
 
   /// Get initialization status
   bool get isInitialized => _isInitialized;
-  
-  /// Get API key (for debugging)
-  String? get apiKey => _apiKey;
 
-  /// Initialize the service with API credentials
-  Future<void> initialize({String? apiKey}) async {
-    _apiKey = apiKey;
+  /// Initialize the service
+  Future<void> initialize() async {
     _isInitialized = true;
     debugPrint('GhanaCardService initialized');
   }

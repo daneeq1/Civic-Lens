@@ -36,6 +36,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
   String? _selectedRegion;
   String? _selectedConstituency;
   String? _selectedMP;
+  String? _selectedLocalGovernmentOffice;
   List<File> _selectedImages = [];
   bool _isAnonymous = false;
   bool _isLoadingLocation = true;
@@ -69,6 +70,12 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
           _address = details['address'];
           _district = details['district'];
           _region = details['region'];
+          _selectedLocalGovernmentOffice =
+              AppConstants.getLocalGovernmentOffice(
+                district: _district,
+                constituency: _selectedConstituency,
+                region: _selectedRegion ?? _region,
+              );
         });
       }
     } catch (e) {
@@ -105,6 +112,12 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
           _address = '$constituency, $_selectedRegion, Ghana';
           _district = constituency;
           _region = _selectedRegion;
+          _selectedLocalGovernmentOffice =
+              AppConstants.getLocalGovernmentOffice(
+                district: _district,
+                constituency: _selectedConstituency,
+                region: _selectedRegion,
+              );
           _isLoadingLocation = false;
         });
       } else {
@@ -147,6 +160,12 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
               _address = details['address'] ?? '$_selectedRegion, Ghana';
               _district = details['district'];
               _region = _selectedRegion;
+              _selectedLocalGovernmentOffice =
+                  AppConstants.getLocalGovernmentOffice(
+                    district: _district,
+                    constituency: _selectedConstituency,
+                    region: _selectedRegion,
+                  );
               _isLoadingLocation = false;
             });
           }
@@ -245,6 +264,7 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       region: _selectedRegion,
       constituency: _selectedConstituency,
       mp: _selectedMP,
+      localGovernmentOffice: _selectedLocalGovernmentOffice,
       images: _selectedImages,
       isAnonymous: _isAnonymous,
     );
@@ -285,12 +305,6 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       );
     }
 
-    // Get MPs for the region
-    List<Map<String, String>> regionMPs = [];
-    if (_selectedRegion != null) {
-      regionMPs = GhanaConstituencies.getMPsForRegion(_selectedRegion!);
-    }
-
     // Get selected constituency MP
     Map<String, String>? selectedMPInfo;
     if (_selectedConstituency != null) {
@@ -299,9 +313,16 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
       );
     }
 
+    final localGovernmentOffice = AppConstants.getLocalGovernmentOffice(
+      district: _district,
+      constituency: _selectedConstituency,
+      region: _selectedRegion,
+    );
+
     if (regionalMinister == null &&
         cabinetMinister == null &&
-        regionMPs.isEmpty) {
+        localGovernmentOffice == null &&
+        selectedMPInfo == null) {
       return const SizedBox.shrink();
     }
 
@@ -361,6 +382,17 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
             const SizedBox(height: 12),
           ],
 
+          // Local government office (DCE/MCE)
+          if (localGovernmentOffice != null) ...[
+            _buildOfficialTile(
+              icon: Icons.location_city,
+              title: 'Local Government Office',
+              name: localGovernmentOffice,
+              subtitle: 'District / Municipal / Metropolitan Assembly',
+            ),
+            const SizedBox(height: 12),
+          ],
+
           // Selected Constituency MP
           if (selectedMPInfo != null) ...[
             _buildOfficialTile(
@@ -369,57 +401,6 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
               name: selectedMPInfo['mp'] ?? 'Unknown',
               subtitle: '${selectedMPInfo['constituency']} Constituency',
               party: selectedMPInfo['party'],
-            ),
-          ] else if (regionMPs.isNotEmpty && _selectedRegion != null) ...[
-            // Show MPs in the region (collapsed)
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              childrenPadding: const EdgeInsets.only(top: 8),
-              leading: CircleAvatar(
-                backgroundColor: AppColors.primary.withValues(alpha: 0.1),
-                radius: 18,
-                child: Icon(Icons.groups, color: AppColors.primary, size: 18),
-              ),
-              title: Text(
-                'Members of Parliament',
-                style: Theme.of(
-                  context,
-                ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-              ),
-              subtitle: Text(
-                '${regionMPs.length} MPs in ${_selectedRegion}',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              children: regionMPs.take(5).map((mp) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Row(
-                    children: [
-                      const SizedBox(width: 40),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              mp['name'] ?? '',
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(fontWeight: FontWeight.w500),
-                            ),
-                            Text(
-                              '${mp['constituency']} (${mp['party']})',
-                              style: Theme.of(context).textTheme.bodySmall
-                                  ?.copyWith(
-                                    color: Colors.grey[600],
-                                    fontSize: 11,
-                                  ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }).toList(),
             ),
           ],
         ],
@@ -618,6 +599,11 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                     _selectedRegion = region;
                     _selectedConstituency = null;
                     _selectedMP = null;
+                    _selectedLocalGovernmentOffice =
+                        AppConstants.getLocalGovernmentOffice(
+                          district: _district,
+                          region: region,
+                        );
                   });
                 },
                 onConstituencyChanged: (constituency) {
@@ -627,10 +613,21 @@ class _ReportIssueScreenState extends State<ReportIssueScreen> {
                       _selectedMP = GhanaConstituencies.getMPForConstituency(
                         constituency,
                       );
+                      _selectedLocalGovernmentOffice =
+                          AppConstants.getLocalGovernmentOffice(
+                            district: _district,
+                            constituency: constituency,
+                            region: _selectedRegion,
+                          );
                       // Geocode the constituency to get its location
                       _updateLocationForConstituency(constituency);
                     } else {
                       _selectedMP = null;
+                      _selectedLocalGovernmentOffice =
+                          AppConstants.getLocalGovernmentOffice(
+                            district: _district,
+                            region: _selectedRegion,
+                          );
                     }
                   });
                 },

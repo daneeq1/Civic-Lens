@@ -1,0 +1,83 @@
+@layer base {
+  body {
+    @apply bg-page text-ink text-body min-h-dvh antialiased;
+    /* Phones in landscape and the apps (viewport-fit=cover): keep text clear of the notch. */
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+  button,
+  [role='button'],
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: default;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  /* Focused by the page itself to be read aloud; it is no control. */
+  h1:focus-visible,
+  h2[tabindex='-1']:focus-visible {
+    outline: none;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  ::placeholder {
+    color: var(--color-muted);
+    opacity: 1;
+  }
+  dialog::backdrop {
+    background: var(--color-backdrop);
+  }
+}
+
+/* The stylesheet of the map arrives later, together with the map; the "html" keeps these rules stronger. */
+html .leaflet-container {
+  font-family: var(--font-sans);
+  isolation: isolate;
+  background: var(--color-sunken);
+}
+html .leaflet-tile-pane {
+  filter: var(--map-tiles);
+}
+html .leaflet-container .leaflet-popup-content-wrapper,
+html .leaflet-container .leaflet-popup-tip {
+  background: var(--color-raised);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-float);
+}
+html .leaflet-container .leaflet-popup-content-wrapper {
+  border-radius: var(--radius-control);
+}
+html .leaflet-container a {
+  color: var(--color-primary);
+}
+html .leaflet-container .leaflet-popup-close-button {
+  color: var(--color-muted);
+}
+html .leaflet-container .leaflet-bar a {
+  background: var(--color-raised);
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+html .leaflet-container .leaflet-bar a.leaflet-disabled {
+  background: var(--color-sunken);
+  color: var(--color-muted);
+}
+html .leaflet-container .leaflet-control-attribution {
+  background: var(--color-surface);
+  color: var(--color-ink-2);
+}

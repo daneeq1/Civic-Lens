@@ -1,0 +1,174 @@
+{
+  "categories": [
+    {
+      "name": "Demographics",
+      "description": "Population and census data"
+    },
+    {
+      "name": "Infrastructure",
+      "description": "Roads, utilities, and public facilities"
+    },
+    {
+      "name": "Health",
+      "description": "Healthcare facilities and health statistics"
+    },
+    {
+      "name": "Education",
+      "description": "Schools, enrollment, and literacy rates"
+    },
+    {
+      "name": "Economy",
+      "description": "Business, employment, and economic indicators"
+    },
+    {
+      "name": "Environment",
+      "description": "Climate, pollution, and natural resources"
+    },
+    {
+      "name": "Governance",
+      "description": "Government performance and public services"
+    },
+    {
+      "name": "Budget",
+      "description": "Public spending and financial data"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "ds_population_2024",
+      "title": "Ghana Population by Region (2024)",
+      "description": "Population estimates for all 16 regions of Ghana, including urban/rural breakdown and gender distribution.",
+      "category": "Demographics",
+      "source": "Ghana Statistical Service",
+      "sourceUrl": "https://statsghana.gov.gh/population",
+      "format": "CSV, JSON",
+      "tags": [
+        "population",
+        "census",
+        "regions",
+        "demographics"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_roads_condition",
+      "title": "Road Condition Survey Data",
+      "description": "Assessment of road conditions across major highways and district roads, including maintenance status.",
+      "category": "Infrastructure",
+      "source": "Ghana Highway Authority",
+      "sourceUrl": "https://gha.gov.gh/roads",
+      "format": "GeoJSON, CSV",
+      "tags": [
+        "roads",
+        "infrastructure",
+        "highways",
+        "maintenance"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_health_facilities",
+      "title": "Healthcare Facilities Directory",
+      "description": "Complete list of hospitals, clinics, and health centers with location, services, and contact information.",
+      "category": "Health",
+      "source": "Ghana Health Service",
+      "sourceUrl": "https://ghs.gov.gh/facilities",
+      "format": "JSON, Excel",
+      "tags": [
+        "healthcare",
+        "hospitals",
+        "clinics",
+        "health"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_schools_enrollment",
+      "title": "School Enrollment Statistics",
+      "description": "Primary and secondary school enrollment data by district, including gender ratios and teacher-student ratios.",
+      "category": "Education",
+      "source": "Ghana Education Service",
+      "sourceUrl": "https://ges.gov.gh/statistics",
+      "format": "CSV, PDF",
+      "tags": [
+        "education",
+        "schools",
+        "enrollment",
+        "students"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_water_sources",
+      "title": "Water Sources and Coverage",
+      "description": "Data on potable water access, boreholes, and water supply systems across Ghana.",
+      "category": "Infrastructure",
+      "source": "Community Water and Sanitation Agency",
+      "sourceUrl": "https://cwsa.gov.gh/data",
+      "format": "GeoJSON, CSV",
+      "tags": [
+        "water",
+        "sanitation",
+        "infrastructure",
+        "utilities"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_budget_allocation",
+      "title": "District Assembly Budget Allocations",
+      "description": "Annual budget allocations and expenditure reports for Metropolitan, Municipal, and District Assemblies.",
+      "category": "Budget",
+      "source": "Ministry of Finance",
+      "sourceUrl": "https://mofep.gov.gh/budget",
+      "format": "PDF, Excel",
+      "tags": [
+        "budget",
+        "finance",
+        "DACF",
+        "allocations"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_civic_issues",
+      "title": "CivicLens Reported Issues (Anonymized)",
+      "description": "Aggregated and anonymized civic issue reports by category, region, and resolution status.",
+      "category": "Governance",
+      "source": "CivicLens",
+      "sourceUrl": "https://api.civiclens.app/opendata",
+      "format": "JSON, CSV",
+      "tags": [
+        "civic",
+        "issues",
+        "reports",
+        "citizen feedback"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    },
+    {
+      "id": "ds_air_quality",
+      "title": "Air Quality Monitoring Data",
+      "description": "Real-time and historical air quality measurements from monitoring stations across major cities.",
+      "category": "Environment",
+      "source": "Environmental Protection Agency",
+      "sourceUrl": "https://epa.gov.gh/air-quality",
+      "format": "JSON, CSV",
+      "tags": [
+        "environment",
+        "air quality",
+        "pollution",
+        "health"
+      ],
+      "region": "Ghana",
+      "license": "Open Government License"
+    }
+  ]
+}

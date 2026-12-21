@@ -1,0 +1,86 @@
+@utility card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+/* For cards and rows that can be opened. */
+@utility lift {
+  transition:
+    transform var(--duration-normal) var(--ease-out-expo),
+    box-shadow var(--duration-normal) var(--ease-out-expo),
+    border-color var(--duration-fast);
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--color-primary) 45%, var(--color-line));
+    box-shadow: var(--shadow-lift);
+  }
+  &:active {
+    transform: none;
+  }
+}
+/* A list inside a card: hairlines between the rows. */
+@utility rows {
+  & > * + * {
+    border-top: 1px solid var(--color-line);
+  }
+}
+/* Scrolls sideways without a bar; keyboard and touch still work. */
+@utility scroll-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+/* The mark of CivicLens: rings of a lens around what is in focus. */
+@utility lens {
+  position: relative;
+  isolation: isolate;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 9999px;
+    border: 1px solid currentColor;
+    pointer-events: none;
+  }
+  &::before {
+    inset: -14px;
+    opacity: 0.28;
+  }
+  &::after {
+    inset: -30px;
+    opacity: 0.12;
+  }
+}
+/* Native select with our own arrow, readable in both themes. */
+@utility select-arrow {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-muted) 50%), linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) 55%,
+    calc(100% - 15px) 55%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+}
+
+/* Small pictures of the app, for the choice of the theme. */
+.theme-picture-light {
+  --part: var(--picture-light-part);
+  --outline: var(--picture-light-line);
+  --mark: var(--picture-light-mark);
+  background: var(--picture-light);
+}
+.theme-picture-dark {
+  --part: var(--picture-dark-part);
+  --outline: var(--picture-dark-line);
+  --mark: var(--picture-dark-mark);
+  background: var(--picture-dark);
+}
+.theme-picture .part {
+  background: var(--part);
+  border: 1px solid var(--outline);
+}
+.theme-picture .mark {
+  background: var(--mark);
+}

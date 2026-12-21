@@ -1,0 +1,135 @@
+[
+  {
+    "id": "mod_local_gov",
+    "title": "Understanding Local Government",
+    "description": "Learn how your Metropolitan, Municipal, and District Assemblies work",
+    "category": "Governance",
+    "content": [
+      "Ghana's local government system consists of Metropolitan, Municipal, and District Assemblies (MMDAs).",
+      "MMDAs are responsible for local planning, service delivery, and development.",
+      "The District Chief Executive (DCE) is the political head of the district.",
+      "Assembly members represent their electoral areas and make decisions on local issues.",
+      "Citizens can participate in Assembly meetings and contribute to decision-making."
+    ],
+    "points": 50,
+    "iconName": "account_balance",
+    "quiz": [
+      {
+        "id": "q1",
+        "question": "What does MMDA stand for?",
+        "options": [
+          "Metropolitan, Municipal, and District Assemblies",
+          "Ministry of Municipal Development Affairs",
+          "Modern Municipal District Administration",
+          "Metropolitan Management Development Agency"
+        ],
+        "correctIndex": 0,
+        "explanation": "MMDAs are the local government structures in Ghana.",
+        "category": "Governance"
+      },
+      {
+        "id": "q2",
+        "question": "Who is the political head of a district?",
+        "options": [
+          "Regional Minister",
+          "District Chief Executive",
+          "Assembly Member",
+          "Traditional Chief"
+        ],
+        "correctIndex": 1,
+        "explanation": "The DCE is appointed by the President and approved by the Assembly.",
+        "category": "Governance"
+      }
+    ]
+  },
+  {
+    "id": "mod_citizen_rights",
+    "title": "Your Rights as a Citizen",
+    "description": "Know your constitutional rights and how to exercise them",
+    "category": "Rights",
+    "content": [
+      "The 1992 Constitution of Ghana guarantees fundamental rights and freedoms.",
+      "Every citizen has the right to vote and be voted for.",
+      "Freedom of speech and expression is protected under Article 21.",
+      "You have the right to access information from public institutions.",
+      "The Commission on Human Rights and Administrative Justice (CHRAJ) protects citizen rights."
+    ],
+    "points": 40,
+    "iconName": "gavel",
+    "quiz": [
+      {
+        "id": "q3",
+        "question": "Which Article protects freedom of speech in Ghana?",
+        "options": [
+          "Article 17",
+          "Article 21",
+          "Article 25",
+          "Article 30"
+        ],
+        "correctIndex": 1,
+        "explanation": "Article 21 of the 1992 Constitution protects general fundamental freedoms.",
+        "category": "Rights"
+      }
+    ]
+  },
+  {
+    "id": "mod_reporting",
+    "title": "Effective Issue Reporting",
+    "description": "Tips for reporting civic issues that get results",
+    "category": "Skills",
+    "content": [
+      "Be specific about the location - use landmarks and GPS coordinates.",
+      "Take clear photos that show the issue from multiple angles.",
+      "Describe the impact on the community, not just the problem.",
+      "Follow up on your reports to ensure action is taken.",
+      "Engage with your community to build support for important issues."
+    ],
+    "points": 30,
+    "iconName": "edit_note",
+    "quiz": [
+      {
+        "id": "q4",
+        "question": "What makes an effective issue report?",
+        "options": [
+          "Just the problem description",
+          "Specific location, photos, and community impact",
+          "Anonymous complaints",
+          "Only text, no images"
+        ],
+        "correctIndex": 1,
+        "explanation": "Detailed reports with evidence get faster responses.",
+        "category": "Skills"
+      }
+    ]
+  },
+  {
+    "id": "mod_budgeting",
+    "title": "Understanding Public Budgets",
+    "description": "Learn how public funds are allocated and spent",
+    "category": "Finance",
+    "content": [
+      "District Assemblies receive funds from the District Assemblies Common Fund (DACF).",
+      "Citizens can attend public budget hearings and provide input.",
+      "The Auditor General audits public spending annually.",
+      "Budget information should be publicly available for transparency.",
+      "You can request information on how public funds are used."
+    ],
+    "points": 45,
+    "iconName": "payments",
+    "quiz": [
+      {
+        "id": "q5",
+        "question": "What is DACF?",
+        "options": [
+          "District Administrative Common Fee",
+          "District Assemblies Common Fund",
+          "Development Aid Central Fund",
+          "Democratic Assembly Control Framework"
+        ],
+        "correctIndex": 1,
+        "explanation": "DACF is a constitutional provision for funding district assemblies.",
+        "category": "Finance"
+      }
+    ]
+  }
+]

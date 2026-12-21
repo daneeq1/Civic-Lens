@@ -1,5 +1,4 @@
-export 'auth_service.dart';
-export 'issue_service.dart';
+export 'unconnected_auth_repository.dart';
 export 'location_service.dart';
 export 'image_service.dart';
 export 'ghana_card_service.dart';

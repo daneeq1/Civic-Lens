@@ -152,14 +152,17 @@ class _ConstituencySelectorState extends State<ConstituencySelector> {
         // MP Info Card
         if (widget.showMPInfo &&
             _selectedConstituency != null &&
-            mp != null) ...[
+            mp != null &&
+            mp.trim().isNotEmpty) ...[
           const SizedBox(height: 16),
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.primary.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+              border: Border.all(
+                color: AppColors.primary.withValues(alpha: 0.3),
+              ),
             ),
             child: Row(
               children: [

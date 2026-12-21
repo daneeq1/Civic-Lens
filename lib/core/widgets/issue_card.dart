@@ -25,184 +25,181 @@ class IssueCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    final statusColor = AppColors.getStatusColor(issue.status);
+
+    return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: InkWell(
-        onTap: onTap ?? () {
-          Navigator.pushNamed(
-            context,
-            Routes.issueDetail,
-            arguments: issue.id,
-          );
-        },
-        borderRadius: BorderRadius.circular(12),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(20),
+        child: InkWell(
+          onTap: onTap ??
+              () => Navigator.pushNamed(context, Routes.issueDetail,
+                  arguments: issue.id),
+          borderRadius: BorderRadius.circular(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header row with category and status
-              Row(
-                children: [
-                  CategoryChip(category: issue.category),
-                  const Spacer(),
-                  StatusBadge(status: issue.status),
-                ],
-              ),
-              const SizedBox(height: 12),
-
-              // Title
-              Text(
-                issue.title,
-                style: Theme.of(context).textTheme.titleLarge,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              const SizedBox(height: 8),
-
-              // Description
-              Text(
-                issue.description,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-
-              // Image preview
-              if (issue.imageUrls.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                SizedBox(
-                  height: 100,
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: issue.imageUrls.length > 3 
-                        ? 3 
-                        : issue.imageUrls.length,
-                    itemBuilder: (context, index) {
-                      final isLast = index == 2 && issue.imageUrls.length > 3;
-                      return Container(
-                        width: 100,
-                        height: 100,
-                        margin: const EdgeInsets.only(right: 8),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          color: AppColors.inputBackground,
+              // Image banner
+              if (issue.imageUrls.isNotEmpty)
+                ClipRRect(
+                  borderRadius:
+                      const BorderRadius.vertical(top: Radius.circular(20)),
+                  child: SizedBox(
+                    height: 160,
+                    width: double.infinity,
+                    child: CachedNetworkImage(
+                      imageUrl: issue.imageUrls.first,
+                      fit: BoxFit.cover,
+                      placeholder: (context, url) => Container(
+                        color: const Color(0xFFF0F4FF),
+                        child: const Center(
+                          child: CircularProgressIndicator(strokeWidth: 2),
                         ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              CachedNetworkImage(
-                                imageUrl: issue.imageUrls[index],
-                                fit: BoxFit.cover,
-                                placeholder: (context, url) => const Center(
-                                  child: CircularProgressIndicator(strokeWidth: 2),
-                                ),
-                                errorWidget: (context, url, error) =>
-                                    const Icon(Icons.error),
+                      ),
+                      errorWidget: (context, url, error) => Container(
+                        color: const Color(0xFFF0F4FF),
+                        child: const Icon(Icons.broken_image_outlined,
+                            color: Color(0xFFBDBDBD)),
+                      ),
+                    ),
+                  ),
+                ),
+
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    // Status dot + category + status badge row
+                    Row(
+                      children: [
+                        Container(
+                          width: 8,
+                          height: 8,
+                          decoration: BoxDecoration(
+                            color: statusColor,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        CategoryChip(category: issue.category),
+                        const Spacer(),
+                        StatusBadge(status: issue.status),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+
+                    // Title
+                    Text(
+                      issue.title,
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF1A237E),
+                        height: 1.3,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 6),
+
+                    // Description
+                    Text(
+                      issue.description,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: AppColors.textSecondary,
+                        height: 1.4,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+
+                    if (showLocation && issue.address != null) ...[
+                      const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Icon(Icons.location_on_outlined,
+                              size: 14, color: AppColors.primary),
+                          const SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              issue.address!,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: AppColors.primary,
                               ),
-                              if (isLast)
-                                Container(
-                                  color: Colors.black54,
-                                  child: Center(
-                                    child: Text(
-                                      '+${issue.imageUrls.length - 3}',
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 18,
-                                      ),
-                                    ),
-                                  ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+
+                    const SizedBox(height: 12),
+                    const Divider(height: 1),
+                    const SizedBox(height: 10),
+
+                    // Footer
+                    Row(
+                      children: [
+                        UserAvatar(name: issue.displayReporterName, radius: 14),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                issue.displayReporterName,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
                                 ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              Text(
+                                _formatDate(issue.createdAt),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: AppColors.textHint,
+                                ),
+                              ),
                             ],
                           ),
                         ),
-                      );
-                    },
-                  ),
-                ),
-              ],
-
-              const SizedBox(height: 12),
-
-              // Location
-              if (showLocation && issue.address != null) ...[
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.location_on_outlined,
-                      size: 16,
-                      color: AppColors.textSecondary,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        issue.address!,
-                        style: Theme.of(context).textTheme.bodySmall,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 8),
-              ],
-
-              // Footer with stats and reporter
-              Row(
-                children: [
-                  // Reporter
-                  UserAvatar(
-                    name: issue.displayReporterName,
-                    radius: 12,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          issue.displayReporterName,
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            fontWeight: FontWeight.w500,
-                          ),
+                        // Upvote
+                        _ActionChip(
+                          icon: hasUpvoted
+                              ? Icons.thumb_up
+                              : Icons.thumb_up_outlined,
+                          label: issue.upvotes.toString(),
+                          active: hasUpvoted,
+                          onTap: onUpvote,
                         ),
-                        Text(
-                          _formatDate(issue.createdAt),
-                          style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.textHint,
-                            fontSize: 11,
-                          ),
+                        const SizedBox(width: 8),
+                        // Comments
+                        _ActionChip(
+                          icon: Icons.chat_bubble_outline,
+                          label: issue.commentCount.toString(),
                         ),
                       ],
                     ),
-                  ),
-
-                  // Actions
-                  Row(
-                    children: [
-                      // Upvotes
-                      _ActionButton(
-                        icon: hasUpvoted 
-                            ? Icons.thumb_up 
-                            : Icons.thumb_up_outlined,
-                        label: issue.upvotes.toString(),
-                        color: hasUpvoted ? AppColors.primary : null,
-                        onTap: onUpvote,
-                      ),
-                      const SizedBox(width: 16),
-                      // Comments
-                      _ActionButton(
-                        icon: Icons.comment_outlined,
-                        label: issue.commentCount.toString(),
-                      ),
-                    ],
-                  ),
-                ],
+                  ],
+                ),
               ),
             ],
           ),
@@ -213,53 +210,50 @@ class IssueCard extends StatelessWidget {
 
   String _formatDate(DateTime date) {
     final now = DateTime.now();
-    final difference = now.difference(date);
-
-    if (difference.inDays == 0) {
-      if (difference.inHours == 0) {
-        return '${difference.inMinutes} min ago';
-      }
-      return '${difference.inHours}h ago';
-    } else if (difference.inDays < 7) {
-      return '${difference.inDays}d ago';
-    }
+    final diff = now.difference(date);
+    if (diff.inMinutes < 60) return '${diff.inMinutes}m ago';
+    if (diff.inHours < 24) return '${diff.inHours}h ago';
+    if (diff.inDays < 7) return '${diff.inDays}d ago';
     return DateFormat('MMM d').format(date);
   }
 }
 
-class _ActionButton extends StatelessWidget {
+class _ActionChip extends StatelessWidget {
   final IconData icon;
   final String label;
-  final Color? color;
+  final bool active;
   final VoidCallback? onTap;
 
-  const _ActionButton({
+  const _ActionChip({
     required this.icon,
     required this.label,
-    this.color,
+    this.active = false,
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    final color = active ? AppColors.primary : AppColors.textSecondary;
+    return GestureDetector(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(4),
-      child: Padding(
-        padding: const EdgeInsets.all(4),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: active
+              ? AppColors.primary.withValues(alpha: 0.08)
+              : const Color(0xFFF5F5F5),
+          borderRadius: BorderRadius.circular(20),
+        ),
         child: Row(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 18,
-              color: color ?? AppColors.textSecondary,
-            ),
+            Icon(icon, size: 15, color: color),
             const SizedBox(width: 4),
             Text(
               label,
               style: TextStyle(
-                fontSize: 13,
-                color: color ?? AppColors.textSecondary,
+                fontSize: 12,
+                color: color,
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -269,6 +263,9 @@ class _ActionButton extends StatelessWidget {
     );
   }
 }
+
+
+
 
 /// Compact issue list item
 class IssueListItem extends StatelessWidget {

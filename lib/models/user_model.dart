@@ -6,7 +6,7 @@ class UserModel {
   final String? phoneNumber;
   final String? photoUrl;
   final String
-  role; // 'citizen', 'official', 'admin', 'ngo', 'mp', 'regional_minister', 'cabinet_minister'
+  role; // 'citizen', 'official', 'admin', 'ngo', 'mp', 'regional_minister', 'cabinet_minister', 'local_assembly'
   final String? district;
   final String? region;
   final String? constituency; // For MPs - their constituency
@@ -138,7 +138,8 @@ class UserModel {
       role == 'admin' ||
       role == 'mp' ||
       role == 'regional_minister' ||
-      role == 'cabinet_minister';
+      role == 'cabinet_minister' ||
+      role == 'local_assembly';
 
   /// Check if user is an admin
   bool get isAdmin => role == 'admin';
@@ -151,6 +152,9 @@ class UserModel {
 
   /// Check if user is a Cabinet Minister
   bool get isCabinetMinister => role == 'cabinet_minister';
+
+  /// Check if user is a Local Assembly Official (MCE/DCE/Assembly Member)
+  bool get isLocalAssembly => role == 'local_assembly';
 
   /// Check if user can view issues of a specific category
   bool canViewCategory(String category) {

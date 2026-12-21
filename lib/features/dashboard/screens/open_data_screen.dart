@@ -50,11 +50,6 @@ class _OpenDataScreenState extends State<OpenDataScreen> {
       appBar: AppBar(
         title: const Text('Open Data Portal'),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.api),
-            onPressed: _showApiInfo,
-            tooltip: 'API Documentation',
-          ),
         ],
       ),
       body: _isLoading
@@ -495,46 +490,6 @@ class _OpenDataScreenState extends State<OpenDataScreen> {
               value,
               style: const TextStyle(fontWeight: FontWeight.w500),
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  void _showApiInfo() {
-    showDialog(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('API Access'),
-        content: const SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                'CivicLens Open Data API',
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-              SizedBox(height: 12),
-              Text('Base URL: https://api.civiclens.app/v1'),
-              SizedBox(height: 12),
-              Text('Available Endpoints:', style: TextStyle(fontWeight: FontWeight.w500)),
-              SizedBox(height: 8),
-              Text('• GET /issues - List civic issues'),
-              Text('• GET /statistics - Issue statistics'),
-              Text('• GET /trends - Issue trends'),
-              SizedBox(height: 16),
-              Text(
-                'For API documentation and access keys, visit:\ndevelopers.civiclens.app',
-                style: TextStyle(fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Close'),
           ),
         ],
       ),

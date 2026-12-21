@@ -1,0 +1,13 @@
+/* "Export Report" can also be printed or saved as PDF by the browser. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+  }
+  .card {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

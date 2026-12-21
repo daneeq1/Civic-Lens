@@ -4,6 +4,7 @@ import '../../features/auth/screens/register_screen.dart';
 import '../../features/auth/screens/mp_register_screen.dart';
 import '../../features/auth/screens/regional_minister_register_screen.dart';
 import '../../features/auth/screens/cabinet_minister_register_screen.dart';
+import '../../features/auth/screens/local_assembly_register_screen.dart';
 import '../../features/auth/screens/splash_screen.dart';
 import '../../features/dashboard/screens/dashboard_screen.dart';
 import '../../features/dashboard/screens/analytics_dashboard_screen.dart';
@@ -31,6 +32,7 @@ class Routes {
   static const String mpRegister = '/mp-register';
   static const String regionalMinisterRegister = '/regional-minister-register';
   static const String cabinetMinisterRegister = '/cabinet-minister-register';
+  static const String localAssemblyRegister = '/local-assembly-register';
   static const String forgotPassword = '/forgot-password';
 
   // Main Routes
@@ -81,6 +83,9 @@ class AppRouter {
 
       case Routes.cabinetMinisterRegister:
         return _buildRoute(const CabinetMinisterRegisterScreen(), settings);
+
+      case Routes.localAssemblyRegister:
+        return _buildRoute(const LocalAssemblyRegisterScreen(), settings);
 
       case Routes.main:
         return _buildRoute(const MainNavigation(), settings);

@@ -5,7 +5,7 @@ CivicLens is a Flutter-based mobile application for iOS and Android that bridges
 
 ## Tech Stack
 - **Frontend**: Flutter (Dart)
-- **Backend**: Firebase (Firestore, Auth, Storage, Cloud Functions)
+- **Backend**: REST API (localhost / custom backend)
 - **State Management**: Provider
 - **Maps**: Google Maps / OpenStreetMap
 - **Architecture**: Clean Architecture with Repository Pattern
@@ -45,13 +45,8 @@ lib/
 - Use meaningful variable and function names
 
 ## Running the App
+
 ```bash
 flutter pub get
 flutter run
 ```
-
-## Firebase Setup Required
-- Create Firebase project
-- Add google-services.json (Android)
-- Add GoogleService-Info.plist (iOS)
-- Enable Authentication, Firestore, Storage

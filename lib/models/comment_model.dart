@@ -26,7 +26,7 @@ class CommentModel {
     this.parentId,
   });
 
-  /// Create from Firestore document
+  /// Create from JSON map
   factory CommentModel.fromJson(Map<String, dynamic> json) {
     return CommentModel(
       id: json['id'] ?? '',

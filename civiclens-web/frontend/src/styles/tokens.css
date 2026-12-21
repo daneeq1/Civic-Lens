@@ -1,0 +1,212 @@
+/**
+ * CivicLens design tokens. Components use only these names, never a colour, size or shadow of their own.
+ * The hues are the ones of the original app (blue, green, orange/gold); docs/DESIGN_SYSTEM.md explains their jobs.
+ */
+@theme {
+  /* Onest draws every letter of the menu languages (ɛ ɔ ŋ ɖ ƒ ɣ ʋ), which most typefaces lack. */
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+
+  /* Type roles */
+  --text-display: clamp(2rem, 1.45rem + 2.3vw, 3.25rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: clamp(1.5rem, 1.36rem + 0.6vw, 1.875rem);
+  --text-title--line-height: 1.18;
+  --text-title--letter-spacing: -0.018em;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.35;
+  --text-section--letter-spacing: -0.008em;
+  --text-card: 1rem;
+  --text-card--line-height: 1.4;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.45;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.35;
+  --text-figure: clamp(1.625rem, 1.45rem + 0.7vw, 2.125rem);
+  --text-figure--line-height: 1.1;
+  --text-figure--letter-spacing: -0.02em;
+
+  /* Surfaces, from the lowest to the highest */
+  --color-sunken: #e9eef5;
+  --color-page: #f4f6fa;
+  --color-surface: #ffffff;
+  --color-raised: #ffffff;
+  --color-hover: #eef3fa;
+  --color-line: #dde3ec;
+  --color-control: #7c8aa0;
+  --color-inverse: #14233a;
+  --color-on-inverse: #ffffff;
+
+  /* Text */
+  --color-ink: #101c2e;
+  --color-ink-2: #35445a;
+  --color-muted: #53627a;
+
+  /* Blue: navigation, links, the main action */
+  --color-primary: #1559b7;
+  --color-primary-hover: #104894;
+  --color-primary-active: #0c3773;
+  --color-on-primary: #ffffff;
+  --color-primary-soft: #e4edfb;
+  --color-primary-ink: #0f468f;
+
+  /* Green: taking part (reporting, approving) and whatever is resolved */
+  --color-secondary: #1d7439;
+  --color-secondary-hover: #175e2e;
+  --color-secondary-active: #114823;
+  --color-on-secondary: #ffffff;
+
+  /* Gold: points, levels, badges */
+  --color-accent: #e9a50c;
+  --color-on-accent: #3a2500;
+  --color-accent-soft: #fdf0d0;
+  --color-accent-ink: #744800;
+
+  /* Meaning; always together with an icon or a word */
+  --color-neutral-soft: #e6ebf2;
+  --color-neutral-ink: #3b4a60;
+  --color-info: #2a78d6;
+  --color-info-soft: #e0ecfc;
+  --color-info-ink: #0f468f;
+  --color-success: #27914a;
+  --color-success-soft: #dff3e5;
+  --color-success-ink: #135528;
+  --color-warning: #c46a06;
+  --color-warning-soft: #fdecd6;
+  --color-warning-ink: #7c3a03;
+  --color-danger: #c22f2f;
+  --color-danger-hover: #a02222;
+  --color-danger-active: #7f1919;
+  --color-danger-soft: #fce6e5;
+  --color-danger-ink: #951f1f;
+  --color-on-danger: #ffffff;
+
+  /* Kinds of issues */
+  --color-roads: #7a5140;
+  --color-sanitation: #00766a;
+  --color-utilities: #8a6400;
+  --color-safety: #c23230;
+  --color-other: #4d6573;
+
+  /* Charts, validated for colour blindness */
+  --color-chart-1: #1559b7;
+  --color-chart-2: #2f9e55;
+  --color-chart-grid: #e3e8f0;
+
+  --color-focus: #1559b7;
+  --color-backdrop: rgb(10 20 38 / 0.5);
+
+  --radius-control: 10px;
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 1px 2px rgb(16 28 46 / 0.05);
+  --shadow-lift: 0 2px 4px rgb(16 28 46 / 0.05), 0 10px 24px -8px rgb(16 28 46 / 0.16);
+  --shadow-float: 0 4px 10px rgb(16 28 46 / 0.07), 0 18px 44px -12px rgb(16 28 46 / 0.28);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+:root {
+  color-scheme: light;
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --duration-slow: 480ms;
+  /* The dark blue of the original header. Behind the sign-in pages it is the same in both themes. */
+  --brand-deep: #0a2450;
+  --brand-deeper: #061732;
+  --map-tiles: none;
+  /* Pictures of the two themes in the settings */
+  --picture-light: #f4f6fa;
+  --picture-light-part: #ffffff;
+  --picture-light-line: #cfd8e5;
+  --picture-light-mark: #1559b7;
+  --picture-dark: #0c1523;
+  --picture-dark-part: #1d2b42;
+  --picture-dark-line: #34465f;
+  --picture-dark-mark: #7fb2ff;
+}
+
+/* Compact density draws the whole spacing scale a little closer. */
+:root[data-density='compact'] {
+  --spacing: 0.225rem;
+}
+
+/* Not a flipped light theme: every step is chosen for the dark surfaces. Paper always stays light. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+
+    --color-sunken: #080f1a;
+    --color-page: #0c1523;
+    --color-surface: #131e2f;
+    --color-raised: #1a273b;
+    --color-hover: #1c2a40;
+    --color-line: #26354c;
+    --color-control: #6a7c98;
+    --color-inverse: #e6edf7;
+    --color-on-inverse: #101c2e;
+
+    --color-ink: #e8eef7;
+    --color-ink-2: #c0ccdd;
+    --color-muted: #97a6bc;
+
+    --color-primary: #7fb2ff;
+    --color-primary-hover: #a0c6ff;
+    --color-primary-active: #c0daff;
+    --color-on-primary: #06162e;
+    --color-primary-soft: #1a3157;
+    --color-primary-ink: #a6caff;
+
+    --color-secondary: #5cc57f;
+    --color-secondary-hover: #7bd499;
+    --color-secondary-active: #9ce0b3;
+    --color-on-secondary: #04190b;
+
+    --color-accent: #f3b62f;
+    --color-accent-soft: #3a2c0c;
+    --color-accent-ink: #f8ce72;
+
+    --color-neutral-soft: #26344a;
+    --color-neutral-ink: #c0ccdd;
+    --color-info: #5a9df2;
+    --color-info-soft: #17305a;
+    --color-info-ink: #a6caff;
+    --color-success: #49b36c;
+    --color-success-soft: #123522;
+    --color-success-ink: #8edba6;
+    --color-warning: #ee9a3a;
+    --color-warning-soft: #40290f;
+    --color-warning-ink: #f9c58a;
+    --color-danger: #ff8d85;
+    --color-danger-hover: #ffa9a3;
+    --color-danger-active: #ffc5c1;
+    --color-danger-soft: #451c20;
+    --color-danger-ink: #ffb0aa;
+    --color-on-danger: #2c0606;
+
+    --color-roads: #d0a48f;
+    --color-sanitation: #4fc3b4;
+    --color-utilities: #e2bb4a;
+    --color-safety: #ff8f88;
+    --color-other: #9db4c2;
+
+    --color-chart-1: #5a9df2;
+    --color-chart-2: #3fa863;
+    --color-chart-grid: #223047;
+
+    --color-focus: #a0c6ff;
+    --color-backdrop: rgb(2 6 14 / 0.68);
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+    --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.25), 0 12px 26px -8px rgb(0 0 0 / 0.6);
+    --shadow-float: 0 4px 10px rgb(0 0 0 / 0.3), 0 20px 48px -12px rgb(0 0 0 / 0.75);
+
+    --map-tiles: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.88) saturate(0.7);
+  }
+}

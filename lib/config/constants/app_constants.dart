@@ -32,7 +32,7 @@ class AppConstants {
     'resolved': 3,
   };
 
-  // Firebase Collections
+  // API Collections
   static const String usersCollection = 'users';
   static const String issuesCollection = 'issues';
   static const String commentsCollection = 'comments';
@@ -204,7 +204,8 @@ class AppConstants {
       'name': 'Hon. Kenneth Gilbert Adjei',
       'title': 'Minister for Works, Housing and Water Resources',
       'categories': ['Sanitation', 'Utilities', 'Roads'],
-      'description': 'Responsible for public works, housing and water resources',
+      'description':
+          'Responsible for public works, housing and water resources',
     },
     'Ministry of Health': {
       'name': 'Hon. Kwabena Mintah Akandoh (MP)',
@@ -233,7 +234,8 @@ class AppConstants {
     },
     'Ministry of Local Government, Chieftaincy and Religious Affairs': {
       'name': 'Hon. Ahmed Ibrahim (MP)',
-      'title': 'Minister for Local Government, Chieftaincy and Religious Affairs',
+      'title':
+          'Minister for Local Government, Chieftaincy and Religious Affairs',
       'categories': ['Roads', 'Sanitation', 'Utilities', 'Safety', 'Other'],
       'description': 'Responsible for local governance and development',
     },
@@ -376,6 +378,24 @@ class AppConstants {
     if (ministers.isEmpty) return null;
     // Return the first/primary minister for this category
     return ministers.first;
+  }
+
+  /// Build the local government office label for DCE/MCE routing.
+  static String? getLocalGovernmentOffice({
+    String? district,
+    String? constituency,
+    String? region,
+  }) {
+    if (district != null && district.trim().isNotEmpty) {
+      return 'Office of the MCE/DCE, ${district.trim()} MMDA';
+    }
+    if (constituency != null && constituency.trim().isNotEmpty) {
+      return 'Office of the MCE/DCE, ${constituency.trim()} MMDA';
+    }
+    if (region != null && region.trim().isNotEmpty) {
+      return 'Office of the MCE/DCE, ${region.trim()}';
+    }
+    return null;
   }
 }
 

@@ -1,3 +1,5 @@
+import 'agency_progress_model.dart';
+
 /// Model representing a civic issue report
 class IssueModel {
   final String id;
@@ -13,6 +15,7 @@ class IssueModel {
   final String? region;
   final String? constituency;
   final String? mp;
+  final String? localGovernmentOffice;
   final List<String> imageUrls;
   final String reporterId;
   final String reporterName;
@@ -28,6 +31,7 @@ class IssueModel {
   final String? resolutionNotes;
   final List<String> tags;
   final Map<String, dynamic>? metadata;
+  final List<AgencyProgressUpdate> agencyProgressUpdates;
 
   IssueModel({
     required this.id,
@@ -42,6 +46,7 @@ class IssueModel {
     this.region,
     this.constituency,
     this.mp,
+    this.localGovernmentOffice,
     this.imageUrls = const [],
     required this.reporterId,
     required this.reporterName,
@@ -57,6 +62,7 @@ class IssueModel {
     this.resolutionNotes,
     this.tags = const [],
     this.metadata,
+    this.agencyProgressUpdates = const [],
   });
 
   /// Create from JSON (local/API mode)
@@ -74,6 +80,7 @@ class IssueModel {
       region: json['region'],
       constituency: json['constituency'],
       mp: json['mp'],
+      localGovernmentOffice: json['localGovernmentOffice'],
       imageUrls: List<String>.from(json['imageUrls'] ?? []),
       reporterId: json['reporterId'] ?? '',
       reporterName: json['reporterName'] ?? 'Anonymous',
@@ -97,6 +104,11 @@ class IssueModel {
       resolutionNotes: json['resolutionNotes'],
       tags: List<String>.from(json['tags'] ?? []),
       metadata: json['metadata'],
+      agencyProgressUpdates: (json['agencyProgressUpdates'] as List?)
+              ?.map((item) => AgencyProgressUpdate.fromJson(
+                  item as Map<String, dynamic>))
+              .toList() ??
+          [],
     );
   }
 
@@ -115,6 +127,7 @@ class IssueModel {
       'region': region,
       'constituency': constituency,
       'mp': mp,
+      'localGovernmentOffice': localGovernmentOffice,
       'imageUrls': imageUrls,
       'reporterId': reporterId,
       'reporterName': isAnonymous ? 'Anonymous' : reporterName,
@@ -130,6 +143,8 @@ class IssueModel {
       'resolutionNotes': resolutionNotes,
       'tags': tags,
       'metadata': metadata,
+      'agencyProgressUpdates':
+          agencyProgressUpdates.map((update) => update.toJson()).toList(),
     };
   }
 
@@ -147,6 +162,7 @@ class IssueModel {
     String? region,
     String? constituency,
     String? mp,
+    String? localGovernmentOffice,
     List<String>? imageUrls,
     String? reporterId,
     String? reporterName,
@@ -162,6 +178,7 @@ class IssueModel {
     String? resolutionNotes,
     List<String>? tags,
     Map<String, dynamic>? metadata,
+    List<AgencyProgressUpdate>? agencyProgressUpdates,
   }) {
     return IssueModel(
       id: id ?? this.id,
@@ -176,6 +193,8 @@ class IssueModel {
       region: region ?? this.region,
       constituency: constituency ?? this.constituency,
       mp: mp ?? this.mp,
+      localGovernmentOffice:
+          localGovernmentOffice ?? this.localGovernmentOffice,
       imageUrls: imageUrls ?? this.imageUrls,
       reporterId: reporterId ?? this.reporterId,
       reporterName: reporterName ?? this.reporterName,
@@ -191,6 +210,8 @@ class IssueModel {
       resolutionNotes: resolutionNotes ?? this.resolutionNotes,
       tags: tags ?? this.tags,
       metadata: metadata ?? this.metadata,
+      agencyProgressUpdates:
+          agencyProgressUpdates ?? this.agencyProgressUpdates,
     );
   }
 

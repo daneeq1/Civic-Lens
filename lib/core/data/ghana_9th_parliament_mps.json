@@ -1,0 +1,722 @@
+[
+  {
+    "name": "Abdul-Fatawu, Alhassan",
+    "party": "NDC",
+    "constituency": "Yendi",
+    "region": "Northern Region"
+  },
+  {
+    "name": "Abdul-Khaliq, Mohammed Sherif",
+    "party": "NDC",
+    "constituency": "Nanton",
+    "region": "Northern Region"
+  },
+  {
+    "name": "Ablakwa, Okudzeto Samuel",
+    "party": "NDC",
+    "constituency": "North Tongu",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Aboagye, Kwame George",
+    "party": "NPP",
+    "constituency": "Asene Manso Akroso",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Acheampong, Bryan",
+    "party": "NPP",
+    "constituency": "Abetifi",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Acheampong, Richard",
+    "party": "NDC",
+    "constituency": "Bia East",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Acquah, Akwasi Alexander",
+    "party": "NPP",
+    "constituency": "Akim Oda",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Adam, Amin Mohammed",
+    "party": "NPP",
+    "constituency": "Karaga",
+    "region": "Northern Region"
+  },
+  {
+    "name": "Adam, Hamza",
+    "party": "NDC",
+    "constituency": "Kumbungu",
+    "region": "Northern Region"
+  },
+  {
+    "name": "Adama, Sulemana",
+    "party": "NDC",
+    "constituency": "Tain",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Adams, Abdul-Salam",
+    "party": "NDC",
+    "constituency": "New Edubiase",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Addo-Frempong, Nana Ampaw Kwame",
+    "party": "NPP",
+    "constituency": "Abuakwa North",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Addo-Kenneth, Daniel Nana",
+    "party": "NPP",
+    "constituency": "Okere",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Addo, Ebenezer Kwaku",
+    "party": "NDC",
+    "constituency": "Asutifi North",
+    "region": "Ahafo Region"
+  },
+  {
+    "name": "Addo, Frimpong Yaw",
+    "party": "NPP",
+    "constituency": "Manso Adubia",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Addo, Kweku",
+    "party": "NDC",
+    "constituency": "Ablekuma West",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Addy, Frederick",
+    "party": "NPP",
+    "constituency": "Suaman",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Adjei-Mensah, Korsah Martin",
+    "party": "NPP",
+    "constituency": "Techiman South",
+    "region": "Bono East Region"
+  },
+  {
+    "name": "Adjei, Felicia",
+    "party": "NDC",
+    "constituency": "Kintampo South",
+    "region": "Bono East Region"
+  },
+  {
+    "name": "Adomako-Mensah, Collins",
+    "party": "NPP",
+    "constituency": "Afigya Kwabre North",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Adomako, Ernest",
+    "party": "NDC",
+    "constituency": "Okaikwei South",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Adongo, Isaac",
+    "party": "NDC",
+    "constituency": "Bolgatanga Central",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Adu Jack, John Kwame",
+    "party": "NDC",
+    "constituency": "Dormaa Central",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Adutwum, Osei Yaw",
+    "party": "NPP",
+    "constituency": "Bosomtwe",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Afenyo-Markin, Alexander",
+    "party": "NPP",
+    "constituency": "Effutu",
+    "region": "Central Region"
+  },
+  {
+    "name": "Afenyo, Sedem Kweku",
+    "party": "NDC",
+    "constituency": "Amasaman",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Afful, Eric",
+    "party": "NDC",
+    "constituency": "Amenfi West",
+    "region": "Western Region"
+  },
+  {
+    "name": "Afful, Kofi Benteh",
+    "party": "NDC",
+    "constituency": "Sefwi Wiawso",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Afriye, Nana Ayew",
+    "party": "NPP",
+    "constituency": "Effiduase/Asokore",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Afriyie, Frank",
+    "party": "NDC",
+    "constituency": "Afadzato South",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Agalga, James",
+    "party": "NDC",
+    "constituency": "Builsa North",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Agbana, Eric Edem",
+    "party": "NDC",
+    "constituency": "Ketu North",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Agbenyo, Fred Kwesi",
+    "party": "NDC",
+    "constituency": "",
+    "region": "Oti Region"
+  },
+  {
+    "name": "Agbeve, Akwasi Charles",
+    "party": "NDC",
+    "constituency": "Agotime-Ziope",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Agbodza, Governs Kwame",
+    "party": "NDC",
+    "constituency": "Adaklu",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Agyare, Alexander",
+    "party": "NPP",
+    "constituency": "Kade",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Agyekum, Kwadwo Emmanuel",
+    "party": "NDC",
+    "constituency": "Nkoranza South",
+    "region": "Bono East Region"
+  },
+  {
+    "name": "Agyemang-Prempeh, Eric Nana",
+    "party": "NPP",
+    "constituency": "Ahafo Ano North",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Agyemang, Kingsley",
+    "party": "NPP",
+    "constituency": "Abuakwa South",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Agyinsam, Lawrence",
+    "party": "NPP",
+    "constituency": "Hemang Lower Denkyira",
+    "region": "Central Region"
+  },
+  {
+    "name": "Ahenkwah, Yaw Frederick",
+    "party": "NDC",
+    "constituency": "Jaman North",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Ahi, Sampson",
+    "party": "NDC",
+    "constituency": "Bodi",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Ahiafor, Bernard",
+    "party": "NDC",
+    "constituency": "Akatsi South",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Ahmed, Ibrahim",
+    "party": "NDC",
+    "constituency": "Banda Ahenkro",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Ahmed, Mohammed Baba Jamal",
+    "party": "NDC",
+    "constituency": "Ayawaso East",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Aidoo, Michael Kwasi",
+    "party": "NPP",
+    "constituency": "Oforikrom",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Akandoh, Mintah Kwabena",
+    "party": "NDC",
+    "constituency": "Juaboso",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Akanvariba, Lamisi Lydia",
+    "party": "NDC",
+    "constituency": "Tempane",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "AKIBANGE AWORIGO, SIMON",
+    "party": "NDC",
+    "constituency": "Navrongo Central",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Akuerteh, Tettey Joseph",
+    "party": "NDC",
+    "constituency": "Kpone Katamanso",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Akurugu, Faustina Elikplim",
+    "party": "NDC",
+    "constituency": "Dome Kwabenya",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Akwetey, Okle Felix",
+    "party": "NDC",
+    "constituency": "Bortianor-Ngleshie Amanfro",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Alajor, Seidu Alhassan",
+    "party": "NDC",
+    "constituency": "Chereponi",
+    "region": "North East Region"
+  },
+  {
+    "name": "Alamzy, Nikyema Billa",
+    "party": "NDC",
+    "constituency": "Chiana Paga",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Alhassan, Kobina Ghansah",
+    "party": "NDC",
+    "constituency": "Asikuma Odoben Brakwa",
+    "region": "Central Region"
+  },
+  {
+    "name": "Alidu, Seidu Mahama",
+    "party": "NDC",
+    "constituency": "Tamale Central",
+    "region": "Northern Region"
+  },
+  {
+    "name": "Alumire Ndebilla, Ebenezer",
+    "party": "NDC",
+    "constituency": "Zebilla",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Amadu, Tanko Mustapha",
+    "party": "NDC",
+    "constituency": "Bia West",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Amankwa-Manu, Kofi",
+    "party": "NPP",
+    "constituency": "Atwima Kwanwoma",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Amankwah, Millicent Yeboah",
+    "party": "NDC",
+    "constituency": "Sunyani West",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Amankwah, Nicholas",
+    "party": "NDC",
+    "constituency": "Amenfi East",
+    "region": "Western Region"
+  },
+  {
+    "name": "Amma, Owusuah Rachel",
+    "party": "NDC",
+    "constituency": "Dormaa East",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Amoah, Stephen",
+    "party": "NPP",
+    "constituency": "Nhyiaeso",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Amoako-Gyampah, Rudolf",
+    "party": "NPP",
+    "constituency": "Upper Denkyira West",
+    "region": "Central Region"
+  },
+  {
+    "name": "Amoako, Andrew Asiamah",
+    "party": "NPP",
+    "constituency": "Fomena",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Ampaabeng Kyeremeh, Simon",
+    "party": "NDC",
+    "constituency": "Berekum East",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Ampem, Nyarko Thomas",
+    "party": "NDC",
+    "constituency": "Asuogyaman",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Ampofo, Twumasi Kwame",
+    "party": "NDC",
+    "constituency": "Sene West",
+    "region": "Bono East Region"
+  },
+  {
+    "name": "Ampratwum-Sarpong, Kwaku",
+    "party": "NPP",
+    "constituency": "Mampong",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Anim, Ernest Yaw",
+    "party": "NPP",
+    "constituency": "Kumawu",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Ankomah, Emelia",
+    "party": "NDC",
+    "constituency": "Upper Denkyira East",
+    "region": "Central Region"
+  },
+  {
+    "name": "Annoh-Dompreh, Frank",
+    "party": "NPP",
+    "constituency": "Nsawam/Adoagyiri",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Anyimadu-Antwi, Kwame",
+    "party": "NPP",
+    "constituency": "Asante Akim Central",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Apaak, Abas  Clement",
+    "party": "NDC",
+    "constituency": "Builsa South",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Appiagyei, Patricia",
+    "party": "NPP",
+    "constituency": "Asokwa",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Appiah, Boateng, Joseph",
+    "party": "NDC",
+    "constituency": "Afram Plains South",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Appianimaa Salam, Damata Ama",
+    "party": "NPP",
+    "constituency": "Afigya Kwabre South",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Arhin, Ebenezer Prince",
+    "party": "NDC",
+    "constituency": "Mfantseman",
+    "region": "Central Region"
+  },
+  {
+    "name": "Armah, Blay Nyameke",
+    "party": "NDC",
+    "constituency": "Sekondi",
+    "region": "Western Region"
+  },
+  {
+    "name": "Arthur, Emelia",
+    "party": "NDC",
+    "constituency": "Shama",
+    "region": "Western Region"
+  },
+  {
+    "name": "Asafo-Adjei Ayeh, Nana",
+    "party": "NPP",
+    "constituency": "Bosome Freho",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Asamoah Brefo, Bright",
+    "party": "NDC",
+    "constituency": "Bibiani-Anhwiaso Bekwai",
+    "region": "Western North Region"
+  },
+  {
+    "name": "Asamoah, Fred Kyei",
+    "party": "NPP",
+    "constituency": "Offinso North",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Asamoah, Vincent Oppong",
+    "party": "NDC",
+    "constituency": "Dormaa West",
+    "region": "Bono Region"
+  },
+  {
+    "name": "Asante-Boateng, Kwaku",
+    "party": "NPP",
+    "constituency": "Asante Akim South",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Asante, Laurette Korkor",
+    "party": "NPP",
+    "constituency": "Atiwa West",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Asare Bediako, Vincent",
+    "party": "NDC",
+    "constituency": "Offinso South",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Aseidu Bekoe, Frank",
+    "party": "NPP",
+    "constituency": "Suhum",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Asenso-Boakye, Francis",
+    "party": "NPP",
+    "constituency": "Bantama",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Ashai, Odamtten Isaac",
+    "party": "NDC",
+    "constituency": "Tema East",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Ashie, Alfred Nii Kotey",
+    "party": "NDC",
+    "constituency": "Odododiodioo",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Asiedu, Charles",
+    "party": "NDC",
+    "constituency": "Tano South",
+    "region": "Ahafo Region"
+  },
+  {
+    "name": "Asiedu, Ida Adjoa",
+    "party": "NPP",
+    "constituency": "Ayensuano",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Assafuah, Ekow Vincent",
+    "party": "NPP",
+    "constituency": "Old Tafo",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Asuako Owiredu, Charles",
+    "party": "NPP",
+    "constituency": "Abirem",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Aubynn, Ewurabena",
+    "party": "NDC",
+    "constituency": "Ablekuma North",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Awuku Yibor, Isaac",
+    "party": "NDC",
+    "constituency": "Domeabra Obom",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Awuku, Sammi",
+    "party": "NPP",
+    "constituency": "Akropong",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Awuni,  Lardi  Theresa",
+    "party": "NDC",
+    "constituency": "Okaikwei North",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Ayamba, Ayii  Laadi",
+    "party": "NDC",
+    "constituency": "Pusiga",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Ayensu-Danquah, Grace",
+    "party": "NDC",
+    "constituency": "",
+    "region": "Western Region"
+  },
+  {
+    "name": "Ayine, Akuritinga Dominic",
+    "party": "NDC",
+    "constituency": "Bolgatanga East",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Azumah, Joseph",
+    "party": "NDC",
+    "constituency": "Akrofuom",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Baah, Ato Cassiel Forson",
+    "party": "NDC",
+    "constituency": "Ajumako Enyan Esiam",
+    "region": "Central Region"
+  },
+  {
+    "name": "Baffour Awuah, Nana Agyei",
+    "party": "NPP",
+    "constituency": "Manhyia South",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Baidoo, Bernard Bediako",
+    "party": "NDC",
+    "constituency": "Akwatia",
+    "region": "Eastern Region"
+  },
+  {
+    "name": "Bandim, Abed-Nego",
+    "party": "NDC",
+    "constituency": "Bunkpurugu",
+    "region": "North East Region"
+  },
+  {
+    "name": "Bataglia, Mohammed Issah",
+    "party": "NDC",
+    "constituency": "Sissala East",
+    "region": "Upper West Region"
+  },
+  {
+    "name": "Bawaduah, Charles",
+    "party": "NDC",
+    "constituency": "Bongo",
+    "region": "Upper East Region"
+  },
+  {
+    "name": "Bedzrah, Kwasi Emmanuel",
+    "party": "NDC",
+    "constituency": "Ho West",
+    "region": "Volta Region"
+  },
+  {
+    "name": "Bentil, Godfred Henry",
+    "party": "NDC",
+    "constituency": "Mpohor",
+    "region": "Western Region"
+  },
+  {
+    "name": "Berepong Owusu-Akyaw, Francis Kwabena",
+    "party": "NPP",
+    "constituency": "Juaben",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Bessey, Daniel Keshi",
+    "party": "NDC",
+    "constituency": "Sege",
+    "region": "Greater Accra Region"
+  },
+  {
+    "name": "Beyuo, Titus Kofi",
+    "party": "NDC",
+    "constituency": "Lambussie Karni",
+    "region": "Upper West Region"
+  },
+  {
+    "name": "Bissue, Mavis Kuukua",
+    "party": "NDC",
+    "constituency": "Ahanta West",
+    "region": "Western Region"
+  },
+  {
+    "name": "Boako, Gideon  Ph.D, Ch.FE",
+    "party": "NPP",
+    "constituency": "Tano North",
+    "region": "Ahafo Region"
+  },
+  {
+    "name": "Boakye-Yiadom, Patrick",
+    "party": "NPP",
+    "constituency": "Obuasi East",
+    "region": "Ashanti Region"
+  },
+  {
+    "name": "Boam, Emmanuel Kwaku",
+    "party": "NDC",
+    "constituency": "Pru East",
+    "region": "Bono East Region"
+  },
+  {
+    "name": "Boamah-Nyarko, Isaac",
+    "party": "NPP",
+    "constituency": "Effia",
+    "region": "Western Region"
+  },
+  {
+    "name": "Boamah, Yaw Patrick",
+    "party": "NPP",
+    "constituency": "Okaikwei Central",
+    "region": "Greater Accra Region"
+  }
+]

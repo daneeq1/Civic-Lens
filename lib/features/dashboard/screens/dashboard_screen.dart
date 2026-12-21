@@ -1,6 +1,6 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import '../../../config/theme/app_colors.dart';
 import '../../../config/routes/app_routes.dart';
 import '../../../config/constants/app_constants.dart';
 import '../../../core/providers/auth_provider.dart';
@@ -27,6 +27,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   void _loadData() {
     final issueProvider = context.read<IssueProvider>();
+    final user = context.read<AuthProvider>().user;
+
+    // Pre-filter issues to the official's district if they are a local assembly official
+    if (user != null && user.isLocalAssembly && user.district != null) {
+      issueProvider.setFilters(district: user.district);
+    }
+
     issueProvider.loadIssues();
     issueProvider.loadTrendingIssues();
   }
@@ -34,139 +41,144 @@ class _DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final user = context.watch<AuthProvider>().user;
+    final firstName = user?.displayName.split(' ').first ?? 'Citizen';
 
     return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text('CivicLens'),
-            if (user != null)
-              Text(
-                'Welcome, ${user.displayName.split(' ').first}',
-                style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.normal,
-                ),
-              ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.notifications_outlined),
-            onPressed: () {
-              // TODO: Navigate to notifications
-            },
-          ),
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {
-              // TODO: Open search
-            },
-          ),
-        ],
-      ),
+      backgroundColor: const Color(0xFFF0F4FF),
       body: RefreshIndicator(
         onRefresh: () async => _loadData(),
-        child: SingleChildScrollView(
+        child: CustomScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Stats Overview Card
-              _StatsOverviewCard(),
-
-              // Quick Actions
-              _QuickActionsSection(),
-
-              // Filter chips
-              _FilterSection(),
-
-              // Issues list
-              _IssuesList(),
-            ],
-          ),
+          slivers: [
+            // Modern hero header
+            SliverToBoxAdapter(
+              child: _HeroHeader(firstName: firstName),
+            ),
+            // Quick Actions
+            SliverToBoxAdapter(
+              child: _QuickActionsSection(),
+            ),
+            // Filter chips
+            SliverToBoxAdapter(
+              child: _FilterSection(),
+            ),
+            // Issues
+            SliverToBoxAdapter(
+              child: _IssuesList(),
+            ),
+            const SliverToBoxAdapter(child: SizedBox(height: 100)),
+          ],
         ),
       ),
     );
   }
 }
 
-class _StatsOverviewCard extends StatelessWidget {
+class _HeroHeader extends StatelessWidget {
+  final String firstName;
+  const _HeroHeader({required this.firstName});
+
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.all(16),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [AppColors.primary, AppColors.primaryDark],
+      decoration: const BoxDecoration(
+        gradient: LinearGradient(
+          colors: [Color(0xFF003C8F), Color(0xFF1565C0), Color(0xFF1976D2)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: AppColors.primary.withValues(alpha: 0.3),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.only(
+          bottomLeft: Radius.circular(32),
+          bottomRight: Radius.circular(32),
+        ),
       ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Stack(
         children: [
-          const Row(
-            children: [
-              Icon(Icons.insights, color: Colors.white, size: 24),
-              SizedBox(width: 8),
-              Text(
-                'Community Overview',
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                ),
+          // Decorative circle
+          Positioned(
+            top: -30,
+            right: -30,
+            child: Container(
+              width: 160,
+              height: 160,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: Colors.white.withValues(alpha: 0.06),
               ),
-            ],
+            ),
           ),
-          const SizedBox(height: 20),
-          FutureBuilder<Map<String, dynamic>>(
-            future: context.read<IssueProvider>().getStatistics(),
-            builder: (context, snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return const Center(
-                  child: CircularProgressIndicator(color: Colors.white),
-                );
-              }
-
-              final stats = snapshot.data ?? {};
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
+          SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _StatItem(
-                    label: 'Total Issues',
-                    value: '${stats['total'] ?? 0}',
-                    icon: Icons.report_outlined,
+                  // Top bar
+                  Row(
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Good day, $firstName 👋',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Make your community better',
+                            style: TextStyle(
+                              color: Colors.white.withValues(alpha: 0.7),
+                              fontSize: 13,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Spacer(),
+                      IconButton(
+                        icon: const Icon(Icons.notifications_outlined,
+                            color: Colors.white),
+                        onPressed: () {},
+                      ),
+                    ],
                   ),
-                  _StatItem(
-                    label: 'Resolved',
-                    value: '${stats['resolved'] ?? 0}',
-                    icon: Icons.check_circle_outline,
-                  ),
-                  _StatItem(
-                    label: 'In Progress',
-                    value: '${stats['inProgress'] ?? 0}',
-                    icon: Icons.engineering_outlined,
-                  ),
-                  _StatItem(
-                    label: 'Resolution',
-                    value: '${stats['resolutionRate'] ?? 0}%',
-                    icon: Icons.trending_up,
+                  const SizedBox(height: 24),
+
+                  // Stats row
+                  FutureBuilder<Map<String, dynamic>>(
+                    future: context.read<IssueProvider>().getStatistics(),
+                    builder: (context, snapshot) {
+                      final stats = snapshot.data ?? {};
+                      return Row(
+                        children: [
+                          _StatPill(
+                            label: 'Total',
+                            value: '${stats['total'] ?? 0}',
+                            icon: Icons.report_outlined,
+                          ),
+                          const SizedBox(width: 8),
+                          _StatPill(
+                            label: 'Resolved',
+                            value: '${stats['resolved'] ?? 0}',
+                            icon: Icons.check_circle_outline,
+                          ),
+                          const SizedBox(width: 8),
+                          _StatPill(
+                            label: 'Progress',
+                            value: '${stats['resolutionRate'] ?? 0}%',
+                            icon: Icons.trending_up,
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ],
-              );
-            },
+              ),
+            ),
           ),
         ],
       ),
@@ -174,12 +186,12 @@ class _StatsOverviewCard extends StatelessWidget {
   }
 }
 
-class _StatItem extends StatelessWidget {
+class _StatPill extends StatelessWidget {
   final String label;
   final String value;
   final IconData icon;
 
-  const _StatItem({
+  const _StatPill({
     required this.label,
     required this.value,
     required this.icon,
@@ -187,23 +199,42 @@ class _StatItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Icon(icon, color: Colors.white70, size: 20),
-        const SizedBox(height: 8),
-        Text(
-          value,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
+    return Expanded(
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(14),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 8, sigmaY: 8),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.2)),
+            ),
+            child: Column(
+              children: [
+                Icon(icon, color: Colors.white70, size: 18),
+                const SizedBox(height: 6),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Text(
+                  label,
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: 0.75),
+                    fontSize: 11,
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
-        Text(
-          label,
-          style: const TextStyle(color: Colors.white70, fontSize: 11),
-        ),
-      ],
+      ),
     );
   }
 }
@@ -212,14 +243,16 @@ class _QuickActionsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.fromLTRB(16, 20, 16, 4),
       child: Row(
         children: [
           Expanded(
             child: _QuickActionCard(
               icon: Icons.add_circle_outline,
               label: 'Report Issue',
-              color: AppColors.secondary,
+              gradient: const LinearGradient(
+                colors: [Color(0xFF2E7D32), Color(0xFF43A047)],
+              ),
               onTap: () => Navigator.pushNamed(context, Routes.reportIssue),
             ),
           ),
@@ -228,10 +261,10 @@ class _QuickActionsSection extends StatelessWidget {
             child: _QuickActionCard(
               icon: Icons.map_outlined,
               label: 'View Map',
-              color: AppColors.accent,
-              onTap: () {
-                // TODO: Navigate to map view
-              },
+              gradient: const LinearGradient(
+                colors: [Color(0xFF0277BD), Color(0xFF039BE5)],
+              ),
+              onTap: () {},
             ),
           ),
           const SizedBox(width: 12),
@@ -239,10 +272,10 @@ class _QuickActionsSection extends StatelessWidget {
             child: _QuickActionCard(
               icon: Icons.trending_up,
               label: 'Trending',
-              color: AppColors.info,
-              onTap: () {
-                // TODO: Show trending issues
-              },
+              gradient: const LinearGradient(
+                colors: [Color(0xFFE65100), Color(0xFFFB8C00)],
+              ),
+              onTap: () {},
             ),
           ),
         ],
@@ -254,13 +287,13 @@ class _QuickActionsSection extends StatelessWidget {
 class _QuickActionCard extends StatelessWidget {
   final IconData icon;
   final String label;
-  final Color color;
+  final Gradient gradient;
   final VoidCallback onTap;
 
   const _QuickActionCard({
     required this.icon,
     required this.label,
-    required this.color,
+    required this.gradient,
     required this.onTap,
   });
 
@@ -271,21 +304,28 @@ class _QuickActionCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 16),
         decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.1),
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: color.withValues(alpha: 0.2)),
+          gradient: gradient,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: 0.12),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           children: [
-            Icon(icon, color: color, size: 28),
-            const SizedBox(height: 8),
+            Icon(icon, color: Colors.white, size: 26),
+            const SizedBox(height: 6),
             Text(
               label,
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 11,
                 fontWeight: FontWeight.w600,
               ),
+              textAlign: TextAlign.center,
             ),
           ],
         ),

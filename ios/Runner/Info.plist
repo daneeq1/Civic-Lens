@@ -59,5 +59,17 @@
 	<string>CivicLens needs photo library access to attach images of civic issues you want to report.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>CivicLens needs to save photos of civic issues to your photo library.</string>
+	<!-- Google Sign-In URL Scheme -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>com.googleusercontent.apps.992596872543-su3l11msunfvd72partmcp53dj6jdl43</string>
+			</array>
+		</dict>
+	</array>
 </dict>
 </plist>

@@ -1,0 +1,22 @@
+{
+  "name": "@civiclens/mobile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "CivicLens iOS and Android apps: native shells for the CivicLens website",
+  "scripts": {
+    "sync": "node scripts/prepareWww.ts && cap sync",
+    "sync:dev": "CIVICLENS_APP_URL=http://localhost:5173 npm run sync",
+    "open:ios": "cap open ios",
+    "open:android": "cap open android",
+    "test": "node --test \"tests/**/*.test.ts\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  }
+}

@@ -1,15 +1,19 @@
 import 'package:flutter/foundation.dart';
 import '../../models/user_model.dart';
-import '../services/auth_service.dart';
+import '../contracts/auth_repository.dart';
+import '../services/unconnected_auth_repository.dart';
 import '../utils/logger.dart';
 
 /// Provider for authentication state management
 class AuthProvider with ChangeNotifier {
-  final AuthService _authService = AuthService();
+  final AuthRepository _authService;
   
   UserModel? _user;
   bool _isLoading = false;
   String? _error;
+
+  AuthProvider({AuthRepository? authService})
+      : _authService = authService ?? const UnconnectedAuthRepository();
 
   // Getters
   UserModel? get user => _user;

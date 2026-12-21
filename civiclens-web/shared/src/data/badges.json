@@ -1,0 +1,86 @@
+[
+  {
+    "name": "First Report",
+    "description": "Reported your first civic issue",
+    "code": "first_report",
+    "points": 10
+  },
+  {
+    "name": "Active Citizen",
+    "description": "Reported 10 civic issues",
+    "code": "ten_reports",
+    "points": 50
+  },
+  {
+    "name": "Civic Champion",
+    "description": "Reported 50 civic issues",
+    "code": "fifty_reports",
+    "points": 200
+  },
+  {
+    "name": "Community Hero",
+    "description": "Reported 100 civic issues",
+    "code": "hundred_reports",
+    "points": 500
+  },
+  {
+    "name": "Contributor",
+    "description": "Left your first comment",
+    "code": "first_comment",
+    "points": 5
+  },
+  {
+    "name": "Helpful Citizen",
+    "description": "Received 10 votes on your reports",
+    "code": "helpful",
+    "points": 30
+  },
+  {
+    "name": "Influencer",
+    "description": "Received 50 votes on your reports",
+    "code": "influencer",
+    "points": 100
+  },
+  {
+    "name": "Quiz Whiz",
+    "description": "Completed your first civic quiz",
+    "code": "quiz_first",
+    "points": 15
+  },
+  {
+    "name": "Quiz Master",
+    "description": "Scored 100% on 5 quizzes",
+    "code": "quiz_master",
+    "points": 75
+  },
+  {
+    "name": "Civic Scholar",
+    "description": "Completed all civic education modules",
+    "code": "scholar",
+    "points": 200
+  },
+  {
+    "name": "Verified Citizen",
+    "description": "Verified identity with Ghana Card",
+    "code": "verified",
+    "points": 100
+  },
+  {
+    "name": "Early Adopter",
+    "description": "Joined CivicLens in the first month",
+    "code": "early",
+    "points": 50
+  },
+  {
+    "name": "Week Warrior",
+    "description": "7-day activity streak",
+    "code": "streak_7",
+    "points": 25
+  },
+  {
+    "name": "Monthly Champion",
+    "description": "30-day activity streak",
+    "code": "streak_30",
+    "points": 100
+  }
+]

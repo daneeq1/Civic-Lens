@@ -9,6 +9,7 @@ import '../../../core/providers/auth_provider.dart';
 import '../../../core/providers/issue_provider.dart';
 import '../../../core/widgets/common_widgets.dart';
 import '../../../models/comment_model.dart';
+import '../../../models/agency_progress_model.dart';
 
 /// Screen showing detailed information about an issue
 class IssueDetailScreen extends StatefulWidget {
@@ -270,7 +271,8 @@ class _IssueDetailScreenState extends State<IssueDetailScreen> {
                                         ).textTheme.bodySmall,
                                       ),
                                     ],
-                                    if (issue.mp != null) ...[
+                                    if (issue.mp != null &&
+                                        issue.mp!.isNotEmpty) ...[
                                       const Divider(height: 16),
                                       Row(
                                         children: [
@@ -297,6 +299,50 @@ class _IssueDetailScreenState extends State<IssueDetailScreen> {
                                                 ),
                                                 Text(
                                                   issue.mp!,
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodyMedium
+                                                      ?.copyWith(
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ],
+                                    if (issue.localGovernmentOffice != null &&
+                                        issue
+                                            .localGovernmentOffice!
+                                            .isNotEmpty) ...[
+                                      const Divider(height: 16),
+                                      Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.location_city_outlined,
+                                            size: 18,
+                                            color: AppColors.textSecondary,
+                                          ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  'DCE/MCE Office',
+                                                  style: Theme.of(context)
+                                                      .textTheme
+                                                      .bodySmall
+                                                      ?.copyWith(
+                                                        color: AppColors
+                                                            .textSecondary,
+                                                      ),
+                                                ),
+                                                Text(
+                                                  issue.localGovernmentOffice!,
                                                   style: Theme.of(context)
                                                       .textTheme
                                                       .bodyMedium
@@ -500,6 +546,19 @@ class _IssueDetailScreenState extends State<IssueDetailScreen> {
                                     Text(issue.resolutionNotes!),
                                   ],
                                 ),
+                              ),
+                              const SizedBox(height: 24),
+                            ],
+
+                            // Agency Progress Updates section
+                            if (issue.agencyProgressUpdates.isNotEmpty) ...[
+                              Text(
+                                'Agency Progress Updates',
+                                style: Theme.of(context).textTheme.titleLarge,
+                              ),
+                              const SizedBox(height: 16),
+                              _AgencyProgressList(
+                                updates: issue.agencyProgressUpdates,
                               ),
                               const SizedBox(height: 24),
                             ],
@@ -746,5 +805,248 @@ class _CommentsList extends StatelessWidget {
       return '${difference.inDays}d ago';
     }
     return DateFormat('MMM d').format(date);
+  }
+}
+
+/// Widget displaying agency progress updates for an issue
+class _AgencyProgressList extends StatelessWidget {
+  final List<AgencyProgressUpdate> updates;
+
+  const _AgencyProgressList({required this.updates});
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: updates.length,
+      itemBuilder: (context, index) {
+        final update = updates[index];
+        return _AgencyProgressCard(update: update);
+      },
+    );
+  }
+}
+
+/// Individual agency progress update card
+class _AgencyProgressCard extends StatelessWidget {
+  final AgencyProgressUpdate update;
+
+  const _AgencyProgressCard({required this.update});
+
+  Color _getStatusColor() {
+    switch (update.status) {
+      case 'received':
+        return const Color(0xFF2196F3); // Blue
+      case 'reviewing':
+        return const Color(0xFFFF9800); // Orange
+      case 'in_progress':
+        return const Color(0xFFFFC107); // Amber
+      case 'completed':
+        return const Color(0xFF4CAF50); // Green
+      case 'on_hold':
+        return const Color(0xFFF44336); // Red
+      default:
+        return const Color(0xFF9E9E9E); // Grey
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final statusColor = _getStatusColor();
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 12),
+      decoration: BoxDecoration(
+        border: Border.all(
+          color: statusColor.withValues(alpha: 0.3),
+          width: 1.5,
+        ),
+        borderRadius: BorderRadius.circular(8),
+        color: statusColor.withValues(alpha: 0.05),
+      ),
+      child: Column(
+        children: [
+          // Header with agency name and status
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: statusColor.withValues(alpha: 0.1),
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(6),
+                topRight: Radius.circular(6),
+              ),
+            ),
+            child: Row(
+              children: [
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: BoxDecoration(
+                    color: statusColor,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        update.agencyName,
+                        style: Theme.of(context)
+                            .textTheme
+                            .titleSmall
+                            ?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      Text(
+                        update.statusLabel,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: statusColor,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                if (update.estimatedCompletionPercentage != null &&
+                    update.estimatedCompletionPercentage! > 0)
+                  Text(
+                    '${(update.estimatedCompletionPercentage! * 100).toStringAsFixed(0)}%',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: statusColor,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          // Body with message and details
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Message
+                Text(
+                  update.message,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 8),
+                // Progress bar if estimated completion percentage exists
+                if (update.estimatedCompletionPercentage != null &&
+                    update.estimatedCompletionPercentage! > 0) ...[
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: update.estimatedCompletionPercentage!,
+                      minHeight: 6,
+                      backgroundColor: statusColor.withValues(alpha: 0.2),
+                      valueColor:
+                          AlwaysStoppedAnimation<Color>(statusColor),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                // Contact information
+                if (update.contactPerson != null ||
+                    update.contactPhone != null ||
+                    update.contactEmail != null) ...[
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: AppColors.background,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (update.contactPerson != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.person, size: 14),
+                                const SizedBox(width: 8),
+                                Text(
+                                  update.contactPerson!,
+                                  style:
+                                      Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        if (update.contactPhone != null)
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Row(
+                              children: [
+                                const Icon(Icons.phone, size: 14),
+                                const SizedBox(width: 8),
+                                Text(
+                                  update.contactPhone!,
+                                  style:
+                                      Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ),
+                        if (update.contactEmail != null)
+                          Row(
+                            children: [
+                              const Icon(Icons.email, size: 14),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  update.contactEmail!,
+                                  style:
+                                      Theme.of(context).textTheme.bodySmall,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                // Estimated completion date
+                if (update.estimatedCompletionDate != null) ...[
+                  Row(
+                    children: [
+                      const Icon(Icons.calendar_today,
+                          size: 14, color: AppColors.textSecondary),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Est. Completion: ${update.estimatedCompletionDate}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(color: AppColors.textSecondary),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                // Timestamp
+                Text(
+                  'Updated ${DateFormat('MMM d, yyyy • h:mm a').format(update.timestamp)}',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(
+                        color: AppColors.textSecondary,
+                        fontSize: 11,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }
